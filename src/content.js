@@ -4,4 +4,9 @@
 
 export const site = {
   name: 'CJ Meyer',
+
+  links: [
+    { label: 'GitHub', href: 'https://github.com/19007361' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/cjmeyer96' },
+  ],
 };
