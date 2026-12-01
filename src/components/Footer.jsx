@@ -5,7 +5,14 @@ export default function Footer({ site }) {
       {site.links && (
         <ul className="footer-links">
           {site.links.map((link) => (
-            <li key={link.label}><a href={link.href}>{link.label}</a></li>
+            <li key={link.label}>
+              <a
+                href={link.href}
+                {...(link.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+              >
+                {link.label}
+              </a>
+            </li>
           ))}
         </ul>
       )}
