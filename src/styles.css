@@ -132,6 +132,26 @@ main { flex: 1; }
 
 .pill-sm { padding: 7px 14px; font-size: 13px; }
 
+.pill-lg { padding: 16px 26px; font-size: 17px; gap: 12px; }
+
+.pill-light {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.pill-light:hover {
+  transform: translateY(-1px);
+  border-color: var(--muted);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.arrow-out { color: var(--support); }
+.pill:hover .arrow-out { transform: translate(2px, -2px); }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
 .arrow { transition: transform 0.15s ease; }
 .pill:hover .arrow { transform: translateX(2px); }
 
