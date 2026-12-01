@@ -5,7 +5,7 @@
 
 export const site = {
   name: 'CJ Meyer',
-  tagline: 'Software developer · Stellenbosch, South Africa',
+  tagline: "Hi! I'm CJ and I build mobile and web apps from Stellenbosch, South Africa.",
 
   // PLACEHOLDER
   hero: {
