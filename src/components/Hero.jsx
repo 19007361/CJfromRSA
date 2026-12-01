@@ -6,6 +6,9 @@ export default function Hero({ site }) {
   return (
     <section className="hero" id="top">
       <div className="hero-title">
+        {site.avatar && (
+          <img className="avatar" src={site.avatar} alt={`Pixel art portrait of ${site.name}`} width="128" height="128" />
+        )}
         <h1 className="display">{hero?.headline ?? site.name}</h1>
         {site.tagline && <p className="tagline">{site.tagline}</p>}
       </div>
