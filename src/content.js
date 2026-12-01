@@ -56,9 +56,8 @@ export const site = {
     href: '#contact',
   },
 
-  // PLACEHOLDER
   links: [
-    { label: 'Link one', href: '#' },
-    { label: 'Link two', href: '#' },
+    { label: 'GitHub', href: 'https://github.com/19007361' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/cjmeyer96' },
   ],
 };
