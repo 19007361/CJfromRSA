@@ -4,6 +4,7 @@
 
 export const site = {
   name: 'CJ Meyer',
+  tagline: 'Software developer · Stellenbosch, South Africa',
 
   links: [
     { label: 'GitHub', href: 'https://github.com/19007361' },
