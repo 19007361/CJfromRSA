@@ -4,6 +4,7 @@
 
 export const site = {
   name: 'CJ Meyer',
+  avatar: '/cj-pixel.jpg',
   tagline: "Hi! I'm CJ and I build mobile and web apps from Stellenbosch, South Africa.",
 
   links: [
