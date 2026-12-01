@@ -5,7 +5,10 @@ export default function Hero({ site }) {
   const { hero, links } = site;
   return (
     <section className="hero" id="top">
-      <h1 className="display">{hero?.headline ?? site.name}</h1>
+      <div className="hero-title">
+        <h1 className="display">{hero?.headline ?? site.name}</h1>
+        {site.tagline && <p className="tagline">{site.tagline}</p>}
+      </div>
       {(hero?.cta || links) && (
         <div className="hero-actions">
           {hero?.cta && (
