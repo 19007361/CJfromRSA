@@ -1,14 +1,34 @@
 import Arrow from './Arrow.jsx';
+import SocialIcon from './SocialIcon.jsx';
 
 export default function Hero({ site }) {
-  const { hero } = site;
+  const { hero, links } = site;
   return (
     <section className="hero" id="top">
       <h1 className="display">{hero?.headline ?? site.name}</h1>
-      {hero?.cta && (
-        <a href={hero.cta.href} className="pill pill-dark">
-          {hero.cta.label} <Arrow />
-        </a>
+      {(hero?.cta || links) && (
+        <div className="hero-actions">
+          {hero?.cta && (
+            <a href={hero.cta.href} className="pill pill-dark pill-lg">
+              {hero.cta.label} <Arrow />
+            </a>
+          )}
+          {links?.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className="pill pill-light pill-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <SocialIcon name={link.label} />
+              {link.label}
+              <svg className="arrow arrow-out" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                <path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+          ))}
+        </div>
       )}
       {hero?.credentials && (
         <p className="credentials">
