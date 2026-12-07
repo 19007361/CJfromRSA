@@ -2,9 +2,8 @@ export default function Nav({ site }) {
   return (
     <header className="nav">
       <div className="nav-side">
-        {(site.works || site.tools || site.story) && (
+        {site.story && (
           <nav className="toggle" aria-label="Sections">
-            {(site.works || site.tools) && <a href="#works">Works</a>}
             {site.story && <a href="#story">Story</a>}
           </nav>
         )}
