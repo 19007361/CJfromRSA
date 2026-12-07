@@ -6,3 +6,4 @@ PROJECT_MEMORY.md
 dist/
 .claude/
 *CV*.pdf
+*-debug.log

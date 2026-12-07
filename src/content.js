@@ -47,6 +47,13 @@ export const site = {
     },
   ],
 
+  contact: {
+    headline: "Let's work together",
+    blurb: "Got a project or an idea? Send me a message and I'll get back to you by email.",
+    label: 'Send message',
+    href: '#contact',
+  },
+
   links: [
     { label: 'GitHub', href: 'https://github.com/19007361' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/cjmeyer96' },
