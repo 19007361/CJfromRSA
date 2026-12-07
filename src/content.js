@@ -11,7 +11,7 @@ export const site = {
   // PLACEHOLDER
   hero: {
     headline: "Hi, I'm CJ Meyer, a placeholder headline about what I do and who I do it for",
-    cta: { label: 'Start a project with me', href: '#contact' },
+    cta: { label: 'Contact me!', href: '#contact' },
     credentials: [
       'Placeholder: years of experience and focus area.',
       'Placeholder: industries, clients, or location.',
@@ -69,8 +69,9 @@ export const site = {
 
   // PLACEHOLDER
   contact: {
-    headline: "Placeholder: let's build something together",
-    label: 'Get in touch',
+    headline: "Let's work together",
+    blurb: 'Placeholder: tell me about your project or idea and I will reply by email.',
+    label: 'Send message',
     href: '#contact',
   },
 
