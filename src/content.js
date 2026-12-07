@@ -18,27 +18,41 @@ export const site = {
     ],
   },
 
-  // PLACEHOLDER
   works: [
     {
-      title: 'Project One',
-      summary: 'Placeholder summary of the project and the outcome.',
-      tags: ['Tag', 'Tag'],
+      title: 'QRescue',
+      year: '2026',
+      summary:
+        "Stick a QR code on your car, keys or bag. Anyone who scans it can tell you something's wrong (lights on, blocking the driveway), and you get a push notification. They never see your name or number.",
+      tags: ['React', 'PWA', 'AWS', 'Web push'],
+      image: '/works/qrescue.jpg',
+      href: 'https://qrescue.link',
+      linkLabel: 'qrescue.link',
     },
     {
-      title: 'Project Two',
-      summary: 'Placeholder summary of the project and the outcome.',
-      tags: ['Tag', 'Tag'],
+      title: 'Nag Alarm',
+      year: '2026',
+      summary:
+        "An Android alarm clock you can't switch off half asleep. First you finish a chain of challenges: math, walking, tracing shapes, or tapping an NFC tag in another room. Works with a Wear OS watch, and never goes online.",
+      tags: ['Kotlin', 'Jetpack Compose', 'Wear OS'],
+      image: '/works/nagalarm.jpg',
+      href: 'https://play.google.com/store/apps/details?id=com.nagalarm',
+      linkLabel: 'Google Play',
+    },
+  ],
+
+  tools: [
+    {
+      title: 'MicGate',
+      summary: "One mute button for every mic on your Mac, so no app can listen while you think you're muted.",
+      tags: ['macOS', 'Swift'],
+      href: 'https://github.com/19007361/macbook-universal-mic',
     },
     {
-      title: 'Project Three',
-      summary: 'Placeholder summary of the project and the outcome.',
-      tags: ['Tag'],
-    },
-    {
-      title: 'Project Four',
-      summary: 'Placeholder summary of the project and the outcome.',
-      tags: ['Tag', 'Tag', 'Tag'],
+      title: 'DeepSeek Usage',
+      summary: 'Your DeepSeek API balance in the Mac menu bar, with spend stats and low-balance alerts.',
+      tags: ['macOS', 'Swift'],
+      href: 'https://github.com/19007361/deepseek-usage-mac-menubar',
     },
   ],
 
