@@ -299,6 +299,7 @@ main { flex: 1; }
   font-size: 16px;
   color: var(--support);
 }
+.tools-title .pill { font-family: var(--sans); font-style: normal; color: var(--ink); }
 .tools-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .tools-list li { border-bottom: 1px solid var(--line); }
 .tool {
