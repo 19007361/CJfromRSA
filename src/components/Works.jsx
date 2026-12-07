@@ -1,3 +1,5 @@
+import SocialIcon from './SocialIcon.jsx';
+
 function OutArrow() {
   return (
     <svg className="arrow arrow-out" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
@@ -18,10 +20,9 @@ function Tags({ tags }) {
   );
 }
 
-export default function Works({ works, tools }) {
+export default function Works({ works, tools, github }) {
   return (
-    <section className="section" id="works">
-      <h2 className="eyebrow">Works</h2>
+    <section className="section" id="works" aria-label="Works">
       {works && (
         <div className="works-grid">
           {works.map((work) => (
@@ -50,7 +51,17 @@ export default function Works({ works, tools }) {
 
       {tools && (
         <div className="tools">
-          <h3 className="tools-title">Small tools</h3>
+          <h3 className="tools-title">
+            {github ? (
+              <a href={github} className="pill pill-light pill-lg" {...external(github)}>
+                <SocialIcon name="GitHub" />
+                GitHub
+                <OutArrow />
+              </a>
+            ) : (
+              'Small tools'
+            )}
+          </h3>
           <ul className="tools-list">
             {tools.map((tool) => (
               <li key={tool.title}>

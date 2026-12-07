@@ -14,7 +14,7 @@ export default function App() {
         <Nav site={site} />
         <main>
           <Hero site={site} />
-          {(site.works || site.tools) && <Works works={site.works} tools={site.tools} />}
+          {(site.works || site.tools) && <Works works={site.works} tools={site.tools} github={site.links?.find((l) => l.label === 'GitHub')?.href} />}
           {site.story && <Story story={site.story} />}
           {site.contact && <Contact contact={site.contact} />}
         </main>
