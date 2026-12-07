@@ -45,13 +45,15 @@ export const site = {
     {
       title: 'MicGate',
       summary: "One mute button for every mic on your Mac, so no app can listen while you think you're muted.",
-      tags: ['macOS', 'Swift'],
+      tags: ['For Mac'],
+      image: '/works/micgate.jpg',
       href: 'https://github.com/19007361/macbook-universal-mic',
     },
     {
       title: 'DeepSeek Usage',
       summary: 'Your DeepSeek API balance in the Mac menu bar, with spend stats and low-balance alerts.',
-      tags: ['macOS', 'Swift'],
+      tags: ['For Mac'],
+      image: '/works/deepseek-usage.jpg',
       href: 'https://github.com/19007361/deepseek-usage-mac-menubar',
     },
   ],
