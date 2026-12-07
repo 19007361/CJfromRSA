@@ -310,6 +310,16 @@ main { flex: 1; }
   padding: 18px 4px;
   transition: background 0.2s ease;
 }
+.tool-has-thumb { grid-template-columns: auto minmax(160px, 1fr) 2.2fr auto; align-items: center; }
+.tool-thumb {
+  width: 64px;
+  height: 72px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
 .tool:hover { background: var(--card); }
 .tool-name { font-family: var(--serif); font-size: 20px; letter-spacing: -0.01em; }
 .tool-summary { color: var(--support); font-size: 14px; line-height: 1.5; }
@@ -381,4 +391,7 @@ main { flex: 1; }
   .hero { padding-top: 30vh; }
   .tool { grid-template-columns: 1fr auto; }
   .tool-summary { grid-column: 1 / -1; grid-row: 2; }
+  .tool-has-thumb { grid-template-columns: auto 1fr auto; align-items: start; column-gap: 16px; }
+  .tool-has-thumb .tool-thumb { grid-row: 1 / span 2; }
+  .tool-has-thumb .tool-summary { grid-column: 2 / -1; }
 }
