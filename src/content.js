@@ -49,6 +49,7 @@ export const site = {
       title: 'Claude Usage',
       summary: 'Your Claude plan limits on Android: an app, a home-screen widget and a Wear OS tile, with alerts before you run out.',
       tags: ['For Android', 'Wear OS'],
+      image: '/works/claude-usage.jpg',
       href: 'https://github.com/19007361/claude-usage-android',
     },
   ],
