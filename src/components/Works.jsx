@@ -49,7 +49,7 @@ export default function Works({ works, tools, github }) {
         </div>
       )}
 
-      {tools && (
+      {tools && (() => { const anyThumb = tools.some((t) => t.image); return (
         <div className="tools">
           <h3 className="tools-title">
             {github ? (
@@ -65,8 +65,12 @@ export default function Works({ works, tools, github }) {
           <ul className="tools-list">
             {tools.map((tool) => (
               <li key={tool.title}>
-                <a href={tool.href} className={tool.image ? 'tool tool-has-thumb' : 'tool'} {...external(tool.href)}>
-                  {tool.image && <img className="tool-thumb" src={tool.image} alt="" loading="lazy" />}
+                <a href={tool.href} className={anyThumb ? 'tool tool-has-thumb' : 'tool'} {...external(tool.href)}>
+                  {tool.image ? (
+                    <img className="tool-thumb" src={tool.image} alt="" loading="lazy" />
+                  ) : (
+                    anyThumb && <span className="tool-thumb" aria-hidden="true" />
+                  )}
                   <span className="tool-name">{tool.title}</span>
                   <span className="tool-summary">{tool.summary}</span>
                   <span className="tool-meta">
@@ -78,7 +82,7 @@ export default function Works({ works, tools, github }) {
             ))}
           </ul>
         </div>
-      )}
+      ); })()}
     </section>
   );
 }
