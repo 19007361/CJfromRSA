@@ -311,7 +311,8 @@ main { flex: 1; }
   padding: 18px 4px;
   transition: background 0.2s ease;
 }
-.tool-has-thumb { grid-template-columns: auto minmax(160px, 1fr) 2.2fr auto; align-items: center; }
+.tool-has-thumb { grid-template-columns: auto minmax(160px, 1fr) 2.2fr 170px; align-items: center; }
+.tool-has-thumb .tool-meta { justify-self: end; }
 .tool-thumb {
   width: 64px;
   height: 72px;
