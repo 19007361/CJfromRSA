@@ -1,0 +1,16 @@
+/* Base styles for the React game pages (six-dice, yahtzee). The home page doesn't load this. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  background: #1e4d2b;
+  color: #212529;
+  font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  text-align: center;
+}
+button, input { margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; }
+button { padding: 8px; font-size: 1em; cursor: pointer; }
+button:disabled { cursor: default; }
+h1, h2, h3 { margin: 0 0 0.5rem; font-weight: 500; line-height: 1.2; }
+p { margin: 0 0 1rem; }
+table { border-collapse: collapse; }
