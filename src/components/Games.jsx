@@ -1,3 +1,5 @@
+import { tint } from '../tint.js';
+
 const TILES = 2;
 
 export default function Games({ games = [] }) {
@@ -8,7 +10,7 @@ export default function Games({ games = [] }) {
       <h2 className="eyebrow">Games</h2>
       <div className="games-grid">
         {games.map((game) => (
-          <a key={game.title} href={game.href} className="game">
+          <a key={game.title} href={game.href} {...tint('game', game)}>
             <span className="game-tile">
               <img src={game.image} alt="" loading="lazy" />
             </span>

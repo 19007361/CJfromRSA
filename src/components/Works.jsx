@@ -1,3 +1,5 @@
+import { external } from '../external.js';
+import { tint } from '../tint.js';
 import SocialIcon from './SocialIcon.jsx';
 
 function OutArrow() {
@@ -7,9 +9,6 @@ function OutArrow() {
     </svg>
   );
 }
-
-const external = (href) =>
-  href?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
 function Tags({ tags }) {
   if (!tags) return null;
@@ -26,7 +25,7 @@ export default function Works({ works, tools, github }) {
       {works && (
         <div className="works-grid">
           {works.map((work) => (
-            <a key={work.title} href={work.href ?? '#works'} className="card" {...external(work.href)}>
+            <a key={work.title} href={work.href ?? '#works'} {...tint('card', work)} {...external(work.href)}>
               <div className="card-media">
                 {work.image ? <img src={work.image} alt="" loading="lazy" /> : <span>{work.title}</span>}
               </div>

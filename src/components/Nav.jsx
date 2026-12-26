@@ -1,9 +1,15 @@
+import NavMenu from './NavMenu.jsx';
+
 export default function Nav({ site }) {
+  const apps = [...(site.works ?? []), ...(site.tools ?? [])];
+  const games = site.games ?? [];
   return (
     <header className="nav">
       <div className="nav-side">
-        {site.story && (
+        {(apps.length > 0 || games.length > 0 || site.story) && (
           <nav className="toggle" aria-label="Sections">
+            {apps.length > 0 && <NavMenu label="Apps" items={apps} />}
+            {games.length > 0 && <NavMenu label="Games" items={games} />}
             {site.story && <a href="#story">Story</a>}
           </nav>
         )}

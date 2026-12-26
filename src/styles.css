@@ -101,14 +101,70 @@ main { flex: 1; }
   background: rgba(255, 255, 255, 0.7);
 }
 
-.toggle a {
+.toggle a,
+.toggle button {
   padding: 4px 12px;
   border-radius: 999px;
   font-size: 13px;
   color: var(--support);
 }
 
-.toggle a:hover { background: var(--card); color: var(--ink); }
+.toggle a:hover,
+.toggle button:hover,
+.toggle button[aria-expanded='true'] { background: var(--card); color: var(--ink); }
+
+.toggle a:focus-visible,
+.toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Nav dropdowns */
+.menu { position: relative; }
+
+.menu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.menu-chevron { transition: transform 0.15s ease; }
+.menu button[aria-expanded='true'] .menu-chevron { transform: rotate(180deg); }
+
+.menu-list {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+.menu-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.menu-offsite { flex: none; color: var(--support); }
+
+.menu-list li + li { margin-top: 4px; }
+.menu-item.tinted { transition: filter 0.15s ease; }
+.menu-item.tinted:hover { filter: brightness(0.95); }
+.menu-item.on-dark:hover { filter: brightness(1.2); }
 
 /* Pills */
 .pill {
@@ -290,6 +346,18 @@ main { flex: 1; }
 }
 .card:hover .arrow-out { transform: translate(2px, -2px); }
 
+/* Cards and menu rows filled with a colour of their own (set in content.js) */
+.menu-item.tinted:not(.on-dark) { --support: rgba(11, 11, 10, 0.78); }
+.card.tinted { border-color: transparent; }
+.card.tinted .card-media { background: none; }
+.on-dark {
+  --ink: #fff;
+  --support: rgba(255, 255, 255, 0.8);
+  --muted: rgba(255, 255, 255, 0.65);
+  --line: rgba(255, 255, 255, 0.28);
+  color: var(--ink);
+}
+
 /* Small tools */
 .tools { margin-top: clamp(48px, 8vh, 80px); }
 .tools-title {
@@ -433,7 +501,8 @@ main { flex: 1; }
 @media (max-width: 600px) {
   .nav { grid-template-columns: auto 1fr auto; }
   .nav-name { text-align: center; }
-  .toggle a { padding: 4px 9px; }
+  .toggle > a, .toggle button { padding: 4px 8px; }
+  .nav { gap: 8px; }
   .hero { padding-top: 30vh; }
   .tool { grid-template-columns: 1fr auto; }
   .tool-summary { grid-column: 1 / -1; grid-row: 2; }
@@ -449,9 +518,17 @@ main { flex: 1; }
 .turnstile { min-height: 65px; }
 
 .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+.game.tinted { border-radius: 24px; padding: 10px 10px 16px; }
+.game.tinted .game-tile { border-radius: 14px; }
+.game.tinted .game-title { padding: 0 6px; }
 .game-tile { aspect-ratio: 1; border-radius: 24px; overflow: hidden; display: grid; place-items: center; }
 .game-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
 .game:hover .game-tile img { transform: scale(1.03); }
 .game:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 24px; }
 .game-title { margin: 12px 0 0; font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.2; }
 .game-tile-empty { border: 1px dashed currentColor; opacity: .5; font-style: italic; }
+
+/* Smallest phones: drop the dropdown chevrons so the nav fits */
+@media (max-width: 350px) {
+  .menu-chevron { display: none; }
+}
