@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music trivia</title>
+<meta name="description" content="A party music trivia game: pick genres for each player, read the questions out, see the answer and mark who got it right. 670 questions, first to the target score wins.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#17151c);--ink:light-dark(#141414,#f6f2e8);--card:light-dark(#fff,#24212b);--line:light-dark(#141414,#000);--ok:#1fbf75;--no:#ff4d4d;--muted:light-dark(#4a4335,#b9b2a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.disp{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.chunk{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line)}
+.btn{border:3px solid var(--line);border-radius:14px;padding:12px 20px;min-height:48px;font-weight:800;box-shadow:4px 4px 0 var(--line);background:var(--card);transition:transform .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#setup header{text-align:center;padding:18px 0 8px}
+#setup h1{font-size:clamp(42px,11vw,76px);letter-spacing:.01em}
+#setup h1 span{display:inline-block;background:var(--card);border:4px solid var(--line);padding:0 14px 6px;border-radius:14px;transform:rotate(-2deg);box-shadow:6px 6px 0 var(--line);margin-top:6px}
+.tag{font-weight:600;margin:14px 0 0;color:var(--muted)}
+.panel{padding:18px;margin-top:22px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.chip{border:3px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px;font-weight:800;text-align:left;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.chip small{font-weight:600;opacity:.7}
+.chip[aria-pressed=true]{background:var(--c);color:#141414;box-shadow:3px 3px 0 var(--line)}
+.chip.all{grid-column:1/-1;justify-content:center}
+.chip.all[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.tab{flex:none;border:3px solid var(--line);border-radius:12px 12px 0 0;padding:8px 14px;min-height:46px;font-weight:800;background:var(--bg);display:flex;gap:8px;align-items:center}
+.tab small{font-weight:600;opacity:.75}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);transform:translateY(2px)}
+.pick{border-top:3px solid var(--line);margin-top:14px;padding-top:14px}
+.pick h2{font-size:20px}
+.pick .ghost{font-size:14px}
+.mine{font-size:13px;font-weight:600;color:var(--muted);margin-top:4px;font-family:Rubik,sans-serif}
+#renameForm{margin-top:10px}
+input[type=text]{font:inherit;font-size:16px;border:3px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;background:var(--card);color:var(--ink);flex:1 1 160px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper b{font-family:"Bowlby One";font-size:28px;min-width:2ch;text-align:center}
+.stepper button{width:48px;height:48px;padding:0}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}
+.toggle input{width:24px;height:24px;accent-color:#141414}
+#go{width:100%;margin-top:24px;font-family:"Bowlby One";font-size:28px;padding:16px;background:var(--ink);color:var(--bg)}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+</style>
+<style>
+#mute{position:fixed;top:12px;right:12px;z-index:6;width:48px;height:48px;padding:0;font-size:20px;border-radius:50%}
+#mute svg{width:22px;height:22px;display:block;margin:auto}
+</style>
+<button class="btn" id="mute" aria-label="Sound on" aria-pressed="false"></button>
+<section id="setup" class="wrap">
+  <header>
+    <h1><span>Music trivia</span></h1>
+    <p class="tag">Everyone picks their own genres. You read, peek and judge.</p>
+  </header>
+
+  <div class="panel chunk">
+    <h2>Players</h2>
+    <div class="tabs" id="players" role="tablist" aria-label="Players"></div>
+    <form class="row" id="addForm" style="margin-top:12px">
+      <input type="text" id="newName" placeholder="Add a player or team" maxlength="18" autocomplete="off">
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <div class="pick" role="tabpanel" id="pick">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h2 id="pickTitle" style="margin:0"></h2>
+        <div class="row" style="gap:4px">
+          <button class="ghost" id="copyAll">Give everyone these</button>
+          <button class="ghost" id="rename">Rename</button>
+          <button class="ghost" id="remove">Remove</button>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+
+  <div class="panel chunk">
+    <h2>Rules</h2>
+    <div class="row" style="justify-content:space-between">
+      <span style="font-weight:600">First to</span>
+      <div class="stepper"><button class="btn" id="minus" aria-label="Lower target">−</button><b id="target">10</b><button class="btn" id="plus" aria-label="Raise target">+</button></div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="hideAns"> Hide the answer until I tap it (if players can see the screen)</label>
+  </div>
+
+  <p class="note" id="usedNote" style="text-align:center"></p>
+  <button class="btn" id="go">Let's play</button>
+  <p class="note">Questions are about well-known, settled music facts. Wording is ours, no lyrics included.</p>
+</section>
+
+<style>
+#play{max-width:760px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-right:58px}
+.score{display:flex;gap:8px;flex-wrap:wrap}
+.sc{border:3px solid var(--line);border-radius:12px;padding:4px 10px;font-weight:800;background:var(--card);font-size:15px}
+.sc.on{background:var(--ink);color:var(--bg)}
+.sc b{font-family:"Bowlby One";font-weight:400;margin-left:6px}
+.ghost{border:0;background:none;font-weight:800;text-decoration:underline;min-height:44px;padding:0 4px}
+.turn{margin:22px 0 10px;font-family:"Bowlby One";font-size:clamp(22px,6vw,30px)}
+.q{padding:26px 22px 22px;position:relative;margin-top:18px;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85) rotate(-3deg);opacity:0}}
+.genre{position:absolute;top:-18px;left:18px;background:var(--c);color:#141414;border:3px solid var(--line);border-radius:10px;padding:2px 12px;font-family:"Bowlby One";font-size:16px;transform:rotate(-3deg)}
+.q p{font-size:clamp(22px,5.4vw,32px);font-weight:800;line-height:1.2;margin:6px 0 0}
+.ans{margin-top:18px;border:3px dashed var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.ans small{display:block;font-weight:800;font-size:13px;color:var(--muted)}
+.ans strong{display:block;font-family:"Bowlby One";font-weight:400;font-size:clamp(22px,5.5vw,30px);line-height:1.15;margin-top:2px}
+.ans em{display:block;font-style:normal;margin-top:6px;color:var(--muted);font-size:15px}
+.peek{width:100%;margin-top:18px;background:var(--bg)}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.judge .btn{font-family:"Bowlby One";font-weight:400;font-size:clamp(20px,5vw,26px);padding:18px 8px;color:#141414}
+#yes{background:var(--ok)}#no{background:var(--no)}
+.foot{display:flex;justify-content:space-between;margin-top:16px;flex-wrap:wrap;gap:8px}
+.flash{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5}
+.flash span{font-family:"Bowlby One";font-size:clamp(56px,16vw,120px);color:#141414;-webkit-text-stroke:3px var(--line);transform:rotate(-6deg);animation:boom .7s forwards}
+@keyframes boom{0%{transform:scale(.3) rotate(-6deg);opacity:0}30%{transform:scale(1.1) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-6deg);opacity:0}}
+</style>
+<section id="play" class="wrap hide">
+  <div class="top">
+    <div class="score" id="score"></div>
+    <button class="ghost" id="quit">End game</button>
+  </div>
+  <div class="turn" id="turn"></div>
+  <p class="note" id="borrow" style="margin:-4px 0 6px;font-weight:600"></p>
+  <div class="q chunk" id="card"></div>
+  <button class="btn peek" id="peek">Tap to see the answer</button>
+  <div class="judge">
+    <button class="btn" id="no">✗ Missed it</button>
+    <button class="btn" id="yes">✓ Got it!</button>
+  </div>
+  <div class="foot">
+    <button class="ghost" id="skip">Skip this one</button>
+    <span class="note" id="left" style="margin:0"></span>
+  </div>
+</section>
+
+<style>
+#handoff{min-height:90vh;display:grid;place-content:center;text-align:center;gap:22px}
+#handoff .tag{margin:0}
+#nextName{font-size:clamp(48px,14vw,96px);background:var(--card);border:4px solid var(--line);border-radius:18px;padding:8px 22px 14px;box-shadow:7px 7px 0 var(--line);transform:rotate(-2deg);overflow-wrap:anywhere;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+#letsgo{font-family:"Bowlby One";font-weight:400;font-size:28px;padding:16px 40px;background:var(--ink);color:var(--bg);justify-self:center}
+</style>
+<section id="handoff" class="wrap hide">
+  <p class="tag">Next up</p>
+  <h1 id="nextName"></h1>
+  <button class="btn" id="letsgo">Let's go</button>
+</section>
+
+<style>
+#end{text-align:center}
+#end h1{font-size:clamp(40px,11vw,72px);margin-top:30px}
+#end .board{padding:18px;margin:26px auto 0;max-width:460px;text-align:left}
+.line{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding:8px 0;border-bottom:3px solid var(--line)}
+.line:last-child{border:0}
+.line b{font-family:"Bowlby One";font-weight:400}
+</style>
+<section id="end" class="wrap hide">
+  <p class="tag">And the winner is…</p>
+  <h1 id="winner"></h1>
+  <div class="board chunk" id="board"></div>
+  <div class="row" style="justify-content:center;margin-top:24px">
+    <button class="btn" id="again">Play again</button>
+    <button class="btn" id="home">Change setup</button>
+  </div>
+</section>
+
+<div class="flash" id="flash"></div>
+
+<script>
+{
+const G={
+ pop:{n:"Pop",c:"#ff6fb5"},rock:{n:"Rock",c:"#ff8a3d"},hiphop:{n:"Hip-Hop",c:"#5ec8ff"},rnb:{n:"R&B",c:"#ff5a5a"},
+ dance:{n:"Dance",c:"#b98cff"},indie:{n:"Indie",c:"#ffb347"},classics:{n:"Classics",c:"#7ee081"},mzansi:{n:"Mzansi",c:"#3dd6c6"},
+ swift:{n:"Taylor Swift",c:"#e7a6ff"},onedir:{n:"One Direction",c:"#7fb2ff"},selena:{n:"Selena Gomez",c:"#ffc2dc"}
+};
+// [genre, question, answer, extra note]
+const Q=[
+["pop", "Which artist released the 1982 album Thriller, the best-selling album of all time?", "Michael Jackson"],
+["pop", "What was Taylor Swift's debut single in 2006, named after a country star?", "\"Tim McGraw\""],
+["pop", "Harry Styles was in which boy band before going solo?", "One Direction", "Formed on The X Factor in 2010."],
+["pop", "Which singer is widely called the \"Queen of Pop\"?", "Madonna"],
+["pop", "Adele's albums 19, 21 and 25 are named after what?", "Her age at the time"],
+["pop", "Which Swedish group won Eurovision in 1974 with \"Waterloo\"?", "ABBA"],
+["pop", "What is Lady Gaga's real first name?", "Stefani", "Stefani Germanotta."],
+["pop", "Justin Bieber's fans are known by what name?", "Beliebers"],
+["pop", "Who is Billie Eilish's brother and main producer?", "Finneas O'Connell"],
+["pop", "Which Spice Girl was known as Posh Spice?", "Victoria Beckham", "Then Victoria Adams."],
+["pop", "Ed Sheeran's main albums are named after what?", "Mathematical symbols", "+, ×, ÷, =, − …"],
+["pop", "What was Britney Spears' 1998 debut single?", "\"…Baby One More Time\""],
+["rock", "Freddie Mercury was the lead singer of which band?", "Queen"],
+["rock", "Which band recorded \"Stairway to Heaven\"?", "Led Zeppelin"],
+["rock", "Which band released \"Smells Like Teen Spirit\" in 1991?", "Nirvana", "Fronted by Kurt Cobain."],
+["rock", "The Beatles came from which English city?", "Liverpool"],
+["rock", "How many strings does a standard bass guitar have?", "Four"],
+["rock", "AC/DC was formed in which country?", "Australia", "In Sydney, 1973."],
+["rock", "Which Pink Floyd album has a prism splitting light on its cover?", "The Dark Side of the Moon", "1973."],
+["rock", "Which rock star is nicknamed \"The Boss\"?", "Bruce Springsteen"],
+["rock", "What is the stage name of U2's lead singer?", "Bono"],
+["rock", "Which top-hatted guitarist played lead for Guns N' Roses?", "Slash"],
+["rock", "Ozzy Osbourne was the original singer of which band?", "Black Sabbath"],
+["rock", "Who is the frontman of the Rolling Stones?", "Mick Jagger"],
+["hiphop", "What is the name of Eminem's alter ego?", "Slim Shady"],
+["hiphop", "Which Kendrick Lamar album won the Pulitzer Prize for Music in 2018?", "DAMN."],
+["hiphop", "Which group released \"Rapper's Delight\" in 1979?", "The Sugarhill Gang"],
+["hiphop", "Which superstar singer is married to Jay-Z?", "Beyoncé"],
+["hiphop", "Which group released the 1988 album Straight Outta Compton?", "N.W.A", "Members included Dr. Dre, Ice Cube and Eazy-E."],
+["hiphop", "Drake comes from which city?", "Toronto"],
+["hiphop", "The Notorious B.I.G. was also known by what name?", "Biggie Smalls"],
+["hiphop", "Run-DMC teamed up with which rock band on \"Walk This Way\" in 1986?", "Aerosmith"],
+["hiphop", "What was Kanye West's 2004 debut album?", "The College Dropout"],
+["hiphop", "In hip-hop, what does \"MC\" stand for?", "Master of Ceremonies"],
+["hiphop", "What was Snoop Dogg's 1993 debut album?", "Doggystyle"],
+["hiphop", "Which country star joined Lil Nas X on the \"Old Town Road\" remix?", "Billy Ray Cyrus"],
+["rnb", "Beyoncé first found fame in which girl group?", "Destiny's Child"],
+["rnb", "Who sang \"I Will Always Love You\" in the film The Bodyguard?", "Whitney Houston", "Bonus: Dolly Parton wrote it."],
+["rnb", "Usher's 2004 hit \"Yeah!\" featured Ludacris and which other rapper?", "Lil Jon"],
+["rnb", "Which Motown legend released \"What's Going On\" in 1971?", "Marvin Gaye"],
+["rnb", "How many members were in TLC?", "Three", "T-Boz, Left Eye and Chilli."],
+["rnb", "Rihanna comes from which island country?", "Barbados"],
+["rnb", "Which Detroit record label did Berry Gordy found?", "Motown"],
+["rnb", "What was Alicia Keys' 2001 debut single?", "\"Fallin'\""],
+["rnb", "Which Canadian singer released \"Blinding Lights\"?", "The Weeknd"],
+["rnb", "Who is known as the \"Queen of Soul\"?", "Aretha Franklin"],
+["rnb", "Mary J. Blige is crowned the queen of what?", "Hip-hop soul"],
+["rnb", "Who featured on Beyoncé's 2003 hit \"Crazy in Love\"?", "Jay-Z"],
+["dance", "Which French duo performed in robot helmets?", "Daft Punk"],
+["dance", "Which Swedish DJ released \"Wake Me Up\" in 2013?", "Avicii"],
+["dance", "Which Finnish producer made the instrumental hit \"Sandstorm\"?", "Darude"],
+["dance", "DJ Calvin Harris is from which country?", "Scotland"],
+["dance", "In dance music, what does BPM stand for?", "Beats per minute"],
+["dance", "House music was born in which US city?", "Chicago"],
+["dance", "Techno was born in which US city?", "Detroit"],
+["dance", "Which Italian group released \"Blue (Da Ba Dee)\"?", "Eiffel 65"],
+["dance", "Which DJ performs in a giant mouse-head helmet?", "deadmau5"],
+["dance", "How many members are in Swedish House Mafia?", "Three"],
+["dance", "Roughly what tempo is classic house music?", "About 120–130 BPM"],
+["dance", "Black Coffee won a Grammy in 2022 for which album?", "Subconsciously", "Best Dance/Electronic Album."],
+["indie", "Arctic Monkeys formed in which English city?", "Sheffield"],
+["indie", "Which band released \"Mr. Brightside\"?", "The Killers"],
+["indie", "Which Radiohead album came out in 1997?", "OK Computer"],
+["indie", "Which artist had a 2011 hit with \"Somebody That I Used to Know\"?", "Gotye", "Featuring Kimbra."],
+["indie", "Tame Impala is essentially the project of which musician?", "Kevin Parker"],
+["indie", "The Strokes formed in which city?", "New York City"],
+["indie", "Which brothers led Oasis?", "Liam and Noel Gallagher"],
+["indie", "Who fronts Florence + the Machine?", "Florence Welch"],
+["indie", "Which duo released \"Seven Nation Army\"?", "The White Stripes"],
+["indie", "Vampire Weekend formed at which university?", "Columbia University"],
+["indie", "Oasis and which band fought the 1995 \"Battle of Britpop\"?", "Blur"],
+["indie", "MGMT's \"Kids\" and \"Time to Pretend\" come from which album?", "Oracular Spectacular"],
+["classics", "Who is known as the \"King of Rock and Roll\"?", "Elvis Presley"],
+["classics", "In what year was the Woodstock festival?", "1969"],
+["classics", "What was the name of Bob Marley's band?", "The Wailers"],
+["classics", "Who first recorded \"Respect\", before Aretha Franklin made it famous?", "Otis Redding"],
+["classics", "Which country legend was nicknamed \"The Man in Black\"?", "Johnny Cash"],
+["classics", "Which band released \"Hotel California\"?", "Eagles"],
+["classics", "What was the name of David Bowie's alien rock-star alter ego?", "Ziggy Stardust"],
+["classics", "Which Fleetwood Mac album came out in 1977?", "Rumours"],
+["classics", "Who wrote the lyrics for most of Elton John's songs?", "Bernie Taupin"],
+["classics", "The Bee Gees were made up of brothers from which family?", "The Gibbs", "Barry, Robin and Maurice Gibb."],
+["classics", "Where did the Beatles give their famous final public performance in 1969?", "On a London rooftop", "The Apple Corps building, 3 Savile Row."],
+["classics", "Which guitarist played \"The Star-Spangled Banner\" at Woodstock?", "Jimi Hendrix"],
+["mzansi", "Which South African singer was called \"Mama Africa\"?", "Miriam Makeba"],
+["mzansi", "Ladysmith Black Mambazo sang on which 1986 Paul Simon album?", "Graceland"],
+["mzansi", "Master KG's 2019 global hit featuring Nomcebo Zikode is called what?", "\"Jerusalema\""],
+["mzansi", "Roughly what does \"amapiano\" mean in Zulu?", "\"The pianos\""],
+["mzansi", "Johnny Clegg was nicknamed what in France?", "Le Zoulou Blanc (the White Zulu)"],
+["mzansi", "Hugh Masekela was famous for playing which instruments?", "Trumpet and flugelhorn"],
+["mzansi", "Which singer had a worldwide hit with \"Pata Pata\"?", "Miriam Makeba"],
+["mzansi", "Brenda Fassie was nicknamed what?", "The Madonna of the Townships"],
+["mzansi", "Ninja and Yolandi Visser make up which group?", "Die Antwoord"],
+["mzansi", "Which SA band joined Shakira on the 2010 World Cup song \"Waka Waka\"?", "Freshlyground"],
+["mzansi", "Tyla won the first Grammy for Best African Music Performance with which song?", "\"Water\""],
+["mzansi", "Kwaito grew out of the townships around which city in the 1990s?", "Johannesburg"],
+["swift", "In which US state was Taylor Swift born?", "Pennsylvania", "West Reading, 1989."],
+["swift", "What is Taylor Swift's lucky number?", "13"],
+["swift", "What was the name of her record-breaking 2023–24 world tour?", "The Eras Tour"],
+["swift", "What phrase marks the albums she re-recorded to own her music?", "(Taylor's Version)"],
+["swift", "Which album won her first Album of the Year Grammy?", "Fearless", "At the 2010 Grammys."],
+["swift", "Which two albums did she surprise-release in 2020?", "Folklore and Evermore"],
+["swift", "Name one of Taylor's cats.", "Meredith Grey, Olivia Benson or Benjamin Button"],
+["swift", "What are Taylor Swift's fans called?", "Swifties"],
+["swift", "\"Shake It Off\" is on which album?", "1989"],
+["swift", "\"Anti-Hero\" is on which album?", "Midnights", "2022."],
+["swift", "\"Look What You Made Me Do\" opened which snake-themed era?", "Reputation", "2017."],
+["swift", "At which 2009 awards show did Kanye West interrupt her speech?", "The MTV Video Music Awards"],
+["swift", "What was her 2024 album called?", "The Tortured Poets Department"],
+["swift", "What was her 2025 album called?", "The Life of a Showgirl"],
+["onedir", "Which TV talent show formed One Direction?", "The X Factor (UK)", "2010."],
+["onedir", "What place did One Direction finish on The X Factor?", "Third"],
+["onedir", "Name all five original members.", "Harry, Niall, Liam, Louis and Zayn", "Styles, Horan, Payne, Tomlinson, Malik."],
+["onedir", "Which member left the band in March 2015?", "Zayn Malik"],
+["onedir", "What was One Direction's debut single?", "\"What Makes You Beautiful\""],
+["onedir", "Which member is from Ireland?", "Niall Horan", "From Mullingar."],
+["onedir", "What was their debut album called?", "Up All Night", "2011."],
+["onedir", "What was their second album called?", "Take Me Home", "2012."],
+["onedir", "What are One Direction fans called?", "Directioners"],
+["onedir", "What was their last album before the hiatus?", "Made in the A.M.", "2015."],
+["onedir", "What was the 2013 One Direction concert film called?", "This Is Us"],
+["onedir", "Which Harry Styles song from Harry's House was a huge 2022 hit?", "\"As It Was\""],
+["selena", "Which Disney Channel show made Selena Gomez a star?", "Wizards of Waverly Place", "She played Alex Russo."],
+["selena", "What was the name of Selena's band in the late 2000s?", "Selena Gomez & the Scene"],
+["selena", "Which make-up brand did Selena launch in 2020?", "Rare Beauty"],
+["selena", "In which mystery-comedy series does she star with Steve Martin and Martin Short?", "Only Murders in the Building"],
+["selena", "Which kids' show featuring a purple dinosaur was her first TV role?", "Barney & Friends"],
+["selena", "Which 2019 single became her first Billboard Hot 100 number one?", "\"Lose You to Love Me\""],
+["selena", "In which US state was Selena born?", "Texas", "Grand Prairie, near Dallas."],
+["selena", "Which 2020 album shares its name with her make-up brand?", "Rare"],
+["selena", "\"Good for You\" and \"Same Old Love\" are on which 2015 album?", "Revival"],
+["selena", "Which Nigerian singer did she join on the \"Calm Down\" remix?", "Rema"],
+["selena", "\"Taki Taki\" is a 2018 hit with Selena, Ozuna, Cardi B and which DJ?", "DJ Snake"],
+["selena", "Her 2025 album I Said I Love You First was made with which producer?", "Benny Blanco"],
+["selena", "Selena was named after which Tejano music star?", "Selena Quintanilla"],
+["pop", "Which singer released the 2008 album The Fame?", "Lady Gaga"],
+["pop", "What was Katy Perry's 2008 breakout single?", "\"I Kissed a Girl\""],
+["pop", "Whose 2021 debut single was \"drivers license\"?", "Olivia Rodrigo"],
+["pop", "Which Dua Lipa album includes \"Levitating\" and \"Don't Start Now\"?", "Future Nostalgia", "2020."],
+["pop", "Bruno Mars featured on which 2014 Mark Ronson smash?", "\"Uptown Funk\""],
+["pop", "Which singer was a Mouseketeer with Britney Spears and Justin Timberlake?", "Christina Aguilera"],
+["pop", "Justin Timberlake first found fame in which boy band?", "*NSYNC"],
+["pop", "Ariana Grande played Cat Valentine on which Nickelodeon show?", "Victorious"],
+["pop", "Sia often performs while hiding what?", "Her face", "Usually under a huge two-tone wig."],
+["pop", "Billie Eilish won an Oscar for which song from Barbie?", "\"What Was I Made For?\""],
+["pop", "Which K-pop group was the first all-Korean act to top the Billboard Hot 100?", "BTS", "With \"Dynamite\" in 2020."],
+["pop", "Sabrina Carpenter's 2024 summer hit is named after which drink?", "\"Espresso\""],
+["pop", "What is Chappell Roan's 2023 debut album called?", "The Rise and Fall of a Midwest Princess"],
+["pop", "Which Australian singer had a 2001 hit with \"Can't Get You Out of My Head\"?", "Kylie Minogue"],
+["pop", "Ariana Grande started out on Broadway in which musical?", "13", "In 2008."],
+["pop", "Which singer released \"Hello\" in 2015?", "Adele"],
+["rock", "Which Queen song is a six-minute mini-opera from 1975?", "\"Bohemian Rhapsody\""],
+["rock", "Which band's logo is a big red tongue and lips?", "The Rolling Stones"],
+["rock", "What was Linkin Park's 2000 debut album?", "Hybrid Theory"],
+["rock", "Nirvana's drummer Dave Grohl went on to found which band?", "Foo Fighters"],
+["rock", "Which band is famous for its members' face paint and comic-book personas?", "KISS"],
+["rock", "Which band released \"Sweet Child O' Mine\"?", "Guns N' Roses"],
+["rock", "Which Who guitarist is famous for his windmill strum?", "Pete Townshend"],
+["rock", "What was Green Day's 2004 rock-opera album?", "American Idiot"],
+["rock", "Metallica's 1991 self-titled album is better known as what?", "The Black Album"],
+["rock", "Which band released \"Mr. Blue Sky\"?", "Electric Light Orchestra (ELO)"],
+["rock", "Sting was the frontman of which band?", "The Police"],
+["rock", "Who is Coldplay's lead singer?", "Chris Martin"],
+["rock", "What is the stage name of the Red Hot Chili Peppers' bassist?", "Flea"],
+["rock", "Which heavy metal band's mascot is called Eddie?", "Iron Maiden"],
+["rock", "Which AC/DC guitarist plays in a schoolboy uniform?", "Angus Young"],
+["rock", "Imagine Dragons formed in which US city?", "Las Vegas"],
+["hiphop", "Which rapper's real name is Marshall Mathers?", "Eminem"],
+["hiphop", "Which 2002 Eminem film won an Oscar for \"Lose Yourself\"?", "8 Mile"],
+["hiphop", "Which rapper starred in The Fresh Prince of Bel-Air?", "Will Smith"],
+["hiphop", "Wu-Tang Clan comes from which New York borough?", "Staten Island"],
+["hiphop", "Which Tupac album came out in 1995 while he was in prison?", "Me Against the World"],
+["hiphop", "Nicki Minaj was born in which country?", "Trinidad and Tobago"],
+["hiphop", "Which headphone brand did Dr. Dre co-found?", "Beats (Beats by Dre)"],
+["hiphop", "What was Travis Scott's 2018 album called?", "Astroworld"],
+["hiphop", "Which rapper's real name is Shawn Carter?", "Jay-Z"],
+["hiphop", "Which Kendrick Lamar diss track won Record of the Year at the 2025 Grammys?", "\"Not Like Us\""],
+["hiphop", "Kendrick Lamar headlined the halftime show of which 2025 game?", "Super Bowl LIX"],
+["hiphop", "Which Atlanta duo released \"Hey Ya!\"?", "OutKast", "André 3000 and Big Boi."],
+["hiphop", "Which Drake hit from 2018 saw him give away his video budget?", "\"God's Plan\""],
+["hiphop", "What was Cardi B's 2017 breakthrough hit?", "\"Bodak Yellow\""],
+["hiphop", "Which female trio released \"Push It\"?", "Salt-N-Pepa"],
+["hiphop", "What does LL Cool J's name stand for?", "Ladies Love Cool James"],
+["rnb", "Who released \"Single Ladies (Put a Ring on It)\"?", "Beyoncé"],
+["rnb", "Who was known as the \"Godfather of Soul\"?", "James Brown"],
+["rnb", "What was SZA's 2022 album called?", "SOS"],
+["rnb", "What was Frank Ocean's 2012 debut studio album?", "Channel Orange"],
+["rnb", "Boyz II Men come from which US city?", "Philadelphia"],
+["rnb", "What is Lauryn Hill's only solo studio album?", "The Miseducation of Lauryn Hill", "1998."],
+["rnb", "Lauryn Hill was a member of which group?", "Fugees"],
+["rnb", "Which Sam Cooke song became a civil rights anthem in 1964?", "\"A Change Is Gonna Come\""],
+["rnb", "Who released \"Umbrella\" in 2007?", "Rihanna", "Featuring Jay-Z."],
+["rnb", "Bruno Mars and Anderson .Paak formed which duo?", "Silk Sonic"],
+["rnb", "Which Beyoncé visual album came out in 2016?", "Lemonade"],
+["rnb", "Ray Charles was nicknamed what?", "The Genius"],
+["rnb", "Which 1984 Prince album was also a film?", "Purple Rain"],
+["rnb", "What does the singer H.E.R.'s name stand for?", "Having Everything Revealed"],
+["rnb", "Diana Ross was lead singer of which Motown group?", "The Supremes"],
+["rnb", "Which Mariah Carey song from 1994 returns to the charts every December?", "\"All I Want for Christmas Is You\""],
+["dance", "Which DJ made \"Titanium\" with Sia?", "David Guetta"],
+["dance", "Martin Garrix had a huge 2013 hit with which animal-themed track?", "\"Animals\""],
+["dance", "Which Belgian festival is one of the world's biggest EDM events?", "Tomorrowland"],
+["dance", "Which duo made \"Closer\" with Halsey?", "The Chainsmokers"],
+["dance", "Skrillex is best known for which bass-heavy genre?", "Dubstep"],
+["dance", "DJ Tiësto comes from which country?", "The Netherlands"],
+["dance", "In dance music, what is the \"drop\"?", "When the beat and bass kick in after a build-up"],
+["dance", "What does Marshmello wear on stage?", "A marshmallow-shaped helmet"],
+["dance", "What is Fatboy Slim's real name?", "Norman Cook"],
+["dance", "Which band released \"Firestarter\" in 1996?", "The Prodigy"],
+["dance", "Which Daft Punk album includes \"Get Lucky\"?", "Random Access Memories"],
+["dance", "Which guitarist played on Daft Punk's \"Get Lucky\"?", "Nile Rodgers"],
+["dance", "Which Roland drum machine gave dance and hip-hop its booming kick?", "The TR-808"],
+["dance", "The party island of Ibiza belongs to which country?", "Spain"],
+["dance", "Disclosure is a duo of which two brothers?", "Guy and Howard Lawrence"],
+["dance", "Norwegian DJ Kygo made which style famous?", "Tropical house"],
+["indie", "Which band released \"Wonderwall\"?", "Oasis"],
+["indie", "Who is the frontman of Arctic Monkeys?", "Alex Turner"],
+["indie", "What was Arctic Monkeys' 2013 album called?", "AM"],
+["indie", "Lorde's 2013 breakout hit was called what?", "\"Royals\"", "She's from New Zealand."],
+["indie", "Thom Yorke is the singer of which band?", "Radiohead"],
+["indie", "Who was the singer of The Smiths?", "Morrissey", "Johnny Marr played guitar."],
+["indie", "Joy Division became which band after Ian Curtis died?", "New Order"],
+["indie", "Which Icelandic singer started out in The Sugarcubes?", "Björk"],
+["indie", "Phoebe Bridgers, Julien Baker and Lucy Dacus formed which supergroup?", "boygenius"],
+["indie", "Which Glasgow band released \"Take Me Out\" in 2004?", "Franz Ferdinand"],
+["indie", "Which band had a 2010 hit with \"Pumped Up Kicks\"?", "Foster the People"],
+["indie", "Who is the frontman of The 1975?", "Matty Healy"],
+["indie", "Montreal band Arcade Fire released which album in 2007?", "Neon Bible"],
+["indie", "Which band went viral in 2021 with \"Heat Waves\"?", "Glass Animals"],
+["indie", "Which Irish singer released \"Take Me to Church\"?", "Hozier"],
+["indie", "Which banjo-and-waistcoats band released Sigh No More in 2009?", "Mumford & Sons"],
+["classics", "Who was the Beatles' drummer?", "Ringo Starr"],
+["classics", "Which Beatle released \"Imagine\" in 1971?", "John Lennon"],
+["classics", "What was the name of Elvis Presley's Memphis mansion?", "Graceland"],
+["classics", "Which duo recorded \"The Sound of Silence\"?", "Simon & Garfunkel"],
+["classics", "Who was crowned the \"Queen of Disco\"?", "Donna Summer"],
+["classics", "Which 1977 film made the Bee Gees' disco hits famous?", "Saturday Night Fever"],
+["classics", "Chuck Berry was famous for which hopping stage move?", "The duckwalk"],
+["classics", "Which songwriter won the Nobel Prize in Literature in 2016?", "Bob Dylan"],
+["classics", "Who was Led Zeppelin's lead singer?", "Robert Plant"],
+["classics", "The 1959 plane crash that killed Buddy Holly is called what?", "The Day the Music Died"],
+["classics", "Which Beach Boys album came out in 1966?", "Pet Sounds"],
+["classics", "Which country star has a theme park named after her?", "Dolly Parton", "Dollywood."],
+["classics", "Who sang \"Sweet Caroline\"?", "Neil Diamond"],
+["classics", "Bob Marley made which Jamaican genre famous worldwide?", "Reggae"],
+["classics", "Which Stevie Wonder double album came out in 1976?", "Songs in the Key of Life"],
+["classics", "Elton John rewrote \"Candle in the Wind\" in 1997 for whom?", "Princess Diana"],
+["mzansi", "Which DJ is known as the \"King of Amapiano\"?", "Kabza De Small"],
+["mzansi", "Sho Madjozi's 2019 hit is named after which wrestler?", "John Cena"],
+["mzansi", "Which Soweto choir has won several Grammys?", "Soweto Gospel Choir"],
+["mzansi", "Lucky Dube was a star of which genre?", "Reggae"],
+["mzansi", "What was Mandoza's huge 2000 kwaito anthem?", "\"Nkalakatha\""],
+["mzansi", "Which Yvonne Chaka Chaka song was used in the film Hotel Rwanda?", "\"Umqombothi\""],
+["mzansi", "What was Cassper Nyovest's stadium concert series called?", "Fill Up", "Fill Up the Dome, Fill Up FNB and more."],
+["mzansi", "Who founded Ladysmith Black Mambazo?", "Joseph Shabalala"],
+["mzansi", "What is Black Coffee's real name?", "Nkosinathi Maphumulo"],
+["mzansi", "Amapiano DJ Uncle Waffles comes from which country?", "Eswatini"],
+["mzansi", "Which Zakes Bantwini song won a Grammy in 2023?", "\"Bayethe\"", "With Wouter Kellerman and Nomcebo Zikode."],
+["mzansi", "Rapper Nasty C comes from which city?", "Durban"],
+["mzansi", "Die Antwoord's style is named after which SA slang word?", "Zef"],
+["mzansi", "Name either of Johnny Clegg's famous bands.", "Juluka or Savuka"],
+["mzansi", "What do the letters SAMA stand for?", "South African Music Awards"],
+["mzansi", "Which Mafikizolo hit won Song of the Year at the 2014 MTV Africa Music Awards?", "\"Khona\""],
+["swift", "In what year did Taylor Swift release her first album?", "2006"],
+["swift", "To which state did Taylor's family move so she could chase country music?", "Tennessee", "Hendersonville, near Nashville."],
+["swift", "\"Love Story\" and \"You Belong with Me\" are on which album?", "Fearless"],
+["swift", "Which song from Red got a famous 10-minute version?", "\"All Too Well\""],
+["swift", "\"Cruel Summer\" is on which album?", "Lover", "2019."],
+["swift", "Which album did she write completely on her own?", "Speak Now", "2010."],
+["swift", "Which album made her the first artist to win Album of the Year four times?", "Midnights", "At the 2024 Grammys."],
+["swift", "Which member of The National co-produced Folklore?", "Aaron Dessner"],
+["swift", "Who sings with Taylor on \"exile\"?", "Bon Iver"],
+["swift", "Who duets with Taylor on \"Everything Has Changed\"?", "Ed Sheeran"],
+["swift", "Which rapper featured on the \"Bad Blood\" remix?", "Kendrick Lamar"],
+["swift", "Who features on \"Fortnight\"?", "Post Malone"],
+["swift", "What was the first single from The Life of a Showgirl?", "\"The Fate of Ophelia\""],
+["swift", "\"Blank Space\" and \"Style\" are on which album?", "1989"],
+["onedir", "What was One Direction's fourth album called?", "Four", "2014."],
+["onedir", "What was their third album called?", "Midnight Memories", "2013."],
+["onedir", "Which member is from Doncaster?", "Louis Tomlinson"],
+["onedir", "Which member is from Bradford?", "Zayn Malik"],
+["onedir", "Harry Styles grew up in which Cheshire village?", "Holmes Chapel"],
+["onedir", "What was Zayn's 2016 debut solo single?", "\"Pillowtalk\""],
+["onedir", "What was Niall Horan's 2017 debut solo album?", "Flicker"],
+["onedir", "What was Louis Tomlinson's 2020 debut solo album?", "Walls"],
+["onedir", "In which 2017 war film did Harry Styles make his acting debut?", "Dunkirk"],
+["onedir", "Which Harry Styles album won Album of the Year at the 2023 Grammys?", "Harry's House"],
+["onedir", "Which band member won The Voice (US) as a coach in 2023?", "Niall Horan"],
+["onedir", "Which mash-up cover did they release for Comic Relief in 2013?", "\"One Way or Another (Teenage Kicks)\""],
+["onedir", "What was the lead single from Take Me Home?", "\"Live While We're Young\""],
+["onedir", "What was their 2014 stadium tour called?", "Where We Are Tour"],
+["selena", "Which 2009 Disney film did Selena star in with Demi Lovato?", "Princess Protection Program"],
+["selena", "Which singer was Selena's co-star on Barney & Friends?", "Demi Lovato"],
+["selena", "Which vampire character does Selena voice in Hotel Transylvania?", "Mavis"],
+["selena", "For which 2024 film did she share Best Actress at Cannes?", "Emilia Pérez"],
+["selena", "What is Selena's HBO Max cooking show called?", "Selena + Chef"],
+["selena", "Which Norwegian DJ teamed up with Selena on \"It Ain't Me\"?", "Kygo"],
+["selena", "\"Bad Liar\" borrows its bassline from which Talking Heads song?", "\"Psycho Killer\""],
+["selena", "What was Selena's 2021 Spanish-language EP?", "Revelación"],
+["selena", "What is her 2022 mental-health documentary called?", "Selena Gomez: My Mind & Me"],
+["selena", "\"Come & Get It\" is on which 2013 album?", "Stars Dance"],
+["selena", "Which masked DJ made \"Wolves\" with Selena?", "Marshmello"],
+["selena", "Which 2008 film starred Selena in a dance twist on Cinderella?", "Another Cinderella Story"],
+["selena", "Which K-pop group made \"Ice Cream\" with Selena?", "BLACKPINK"],
+["pop", "Whose 2010 debut hit \"Baby\" featured Ludacris?", "Justin Bieber"],
+["pop", "Which pop star plays the flute on stage?", "Lizzo"],
+["pop", "Who had a huge 2023 hit with \"Flowers\"?", "Miley Cyrus"],
+["pop", "Which Disney Channel character did Miley Cyrus play?", "Hannah Montana"],
+["pop", "Which Canadian singer released \"Call Me Maybe\" in 2012?", "Carly Rae Jepsen"],
+["pop", "Which Spice Girl was Baby Spice?", "Emma Bunton"],
+["pop", "How many members were in the Spice Girls?", "Five"],
+["pop", "What was the Spice Girls' 1996 debut single?", "\"Wannabe\""],
+["pop", "Who released \"Bad Guy\" in 2019?", "Billie Eilish"],
+["pop", "Which Ariana Grande hit from 2018 thanks her exes by name?", "\"thank u, next\""],
+["pop", "Who released \"Toxic\" in 2004?", "Britney Spears"],
+["pop", "Which pop star's real name is Katheryn Hudson?", "Katy Perry"],
+["pop", "Which Sabrina Carpenter album came out in 2024?", "Short n' Sweet"],
+["pop", "Which Swedish singer released \"Dancing On My Own\"?", "Robyn"],
+["pop", "George Michael was half of which 1980s duo?", "Wham!"],
+["pop", "Who released \"Shape of You\" in 2017?", "Ed Sheeran"],
+["pop", "Shakira comes from which country?", "Colombia"],
+["pop", "Little Mix was formed on which TV show?", "The X Factor (UK)", "2011."],
+["pop", "Charli XCX's 2024 album sparked a lime-green summer trend. What's it called?", "brat"],
+["pop", "Doja Cat's 2020 TikTok-dance hit was called what?", "\"Say So\""],
+["pop", "Which horror actor does the spoken part in Michael Jackson's \"Thriller\"?", "Vincent Price"],
+["pop", "Which future pop star played Angela on Barney & Friends?", "Demi Lovato"],
+["pop", "Which Rick Astley song became a famous internet prank?", "\"Never Gonna Give You Up\"", "The prank is called rickrolling."],
+["rock", "Which band released Back in Black in 1980?", "AC/DC"],
+["rock", "Which Pink Floyd double album came out in 1979?", "The Wall"],
+["rock", "Who played bass in Nirvana?", "Krist Novoselic"],
+["rock", "Which band released \"Livin' on a Prayer\"?", "Bon Jovi"],
+["rock", "Which band released \"Smoke on the Water\"?", "Deep Purple"],
+["rock", "Jim Morrison fronted which band?", "The Doors"],
+["rock", "Which band released \"Don't Stop Believin'\"?", "Journey"],
+["rock", "Which Metallica song opens the Black Album?", "\"Enter Sandman\""],
+["rock", "Queen guitarist Brian May has a PhD in what?", "Astrophysics"],
+["rock", "Who is the lead singer of Aerosmith?", "Steven Tyler"],
+["rock", "Which band released \"Black Hole Sun\"?", "Soundgarden"],
+["rock", "Who is the singer of Pearl Jam?", "Eddie Vedder"],
+["rock", "Grunge music grew out of which US city?", "Seattle"],
+["rock", "Which Linkin Park song from 2001 starts with a piano riff and \"It starts with one thing\"?", "\"In the End\""],
+["rock", "What was My Chemical Romance's 2006 concept album?", "The Black Parade"],
+["rock", "Which Australian band released \"Need You Tonight\"?", "INXS"],
+["rock", "Which Green Day song from 1994's Dookie is about anxiety?", "\"Basket Case\""],
+["rock", "Which Irish band released \"Zombie\"?", "The Cranberries"],
+["rock", "Which Def Leppard drummer kept playing after losing an arm?", "Rick Allen"],
+["rock", "Which band released \"Chop Suey!\"?", "System of a Down"],
+["rock", "Who is Muse's frontman?", "Matt Bellamy"],
+["rock", "Which Foo Fighters song from 1997 is a fan favourite?", "\"Everlong\""],
+["rock", "The Ramones came from which city?", "New York City", "Queens."],
+["hiphop", "Which Drake song has a famous dancing-in-a-lit-box video?", "\"Hotline Bling\""],
+["hiphop", "Who co-founded Def Jam Recordings?", "Rick Rubin and Russell Simmons"],
+["hiphop", "Kendrick Lamar comes from which California city?", "Compton"],
+["hiphop", "Who released \"Gold Digger\" in 2005?", "Kanye West", "With Jamie Foxx."],
+["hiphop", "Which rapper plays Fin Tutuola on Law & Order: SVU?", "Ice-T"],
+["hiphop", "Which rapper starred as Mama Morton in the 2002 film Chicago?", "Queen Latifah"],
+["hiphop", "Which rapper's 1994 debut was Illmatic?", "Nas"],
+["hiphop", "What is Lil Wayne's best-known album series called?", "Tha Carter"],
+["hiphop", "Which Travis Scott song from Astroworld has three beat switches?", "\"Sicko Mode\""],
+["hiphop", "Post Malone teamed with which rapper on \"Rockstar\"?", "21 Savage"],
+["hiphop", "Who released \"In Da Club\" in 2003?", "50 Cent"],
+["hiphop", "Which rapper's real name is Calvin Broadus?", "Snoop Dogg"],
+["hiphop", "Megan Thee Stallion comes from which city?", "Houston"],
+["hiphop", "Which rapper released \"Juicy\" in 1994?", "The Notorious B.I.G."],
+["hiphop", "Who released \"Get Ur Freak On\"?", "Missy Elliott"],
+["hiphop", "Which DJ is credited with starting hip-hop at a Bronx party in 1973?", "DJ Kool Herc"],
+["hiphop", "Which New York borough is the birthplace of hip-hop?", "The Bronx"],
+["hiphop", "Breaking made its Olympic debut at which Games?", "Paris 2024"],
+["hiphop", "Which group released \"Can I Kick It?\"?", "A Tribe Called Quest"],
+["hiphop", "Tyler, the Creator founded which collective?", "Odd Future"],
+["hiphop", "Who wrote the hip-hop musical Hamilton?", "Lin-Manuel Miranda"],
+["hiphop", "Under which name did Donald Glover release \"This Is America\"?", "Childish Gambino"],
+["hiphop", "Which rapper released 2014 Forest Hills Drive?", "J. Cole"],
+["rnb", "Who sang \"Let's Stay Together\"?", "Al Green"],
+["rnb", "Who sang \"Ain't No Mountain High Enough\" with Marvin Gaye?", "Tammi Terrell"],
+["rnb", "Which Motown group sang \"My Girl\"?", "The Temptations"],
+["rnb", "Who sang \"Superstition\"?", "Stevie Wonder"],
+["rnb", "Which group released \"No Diggity\"?", "Blackstreet"],
+["rnb", "Which singer released \"Try Again\" in 2000?", "Aaliyah"],
+["rnb", "Who sang \"Kiss from a Rose\"?", "Seal"],
+["rnb", "Whose 2004 debut album Get Lifted includes \"Ordinary People\"?", "John Legend"],
+["rnb", "John Legend is an EGOT winner. What does EGOT stand for?", "Emmy, Grammy, Oscar, Tony"],
+["rnb", "Who released \"Kill Bill\" in 2022?", "SZA"],
+["rnb", "Daniel Caesar's 2017 duet \"Best Part\" was with whom?", "H.E.R."],
+["rnb", "Who sang \"Ain't Nobody\" with Rufus?", "Chaka Khan"],
+["rnb", "Who sang \"Un-Break My Heart\"?", "Toni Braxton"],
+["rnb", "Which star's full name is Robyn Rihanna Fenty?", "Rihanna"],
+["rnb", "Erykah Badu is called the queen of which genre?", "Neo-soul"],
+["rnb", "Brandy and Monica's 1998 duet was called what?", "\"The Boy Is Mine\""],
+["rnb", "Which singer sang \"So Sick\" and wrote Rihanna's \"Unfaithful\"?", "Ne-Yo"],
+["rnb", "Who sang \"Never Too Much\"?", "Luther Vandross"],
+["rnb", "Which Jackson released Rhythm Nation in 1989?", "Janet Jackson"],
+["rnb", "Besides Beyoncé, who were Destiny's Child's final two members?", "Kelly Rowland and Michelle Williams"],
+["rnb", "Who sang \"I Wanna Dance with Somebody\"?", "Whitney Houston"],
+["dance", "Which Ibiza club's logo is a pair of cherries?", "Pacha"],
+["dance", "Calvin Harris made \"We Found Love\" with which singer?", "Rihanna"],
+["dance", "Major Lazer and DJ Snake made \"Lean On\" with which singer?", "MØ"],
+["dance", "Which Daft Punk song from 2000 is a club anthem?", "\"One More Time\""],
+["dance", "Which fast UK genre runs at around 170 BPM with heavy breakbeats?", "Drum and bass"],
+["dance", "The Love Parade techno festival began in which city?", "Berlin"],
+["dance", "Which Berlin techno club is famous for its strict door?", "Berghain"],
+["dance", "Who sang the 1990s house classic \"Show Me Love\"?", "Robin S"],
+["dance", "Which group released \"Insomnia\" in 1995?", "Faithless"],
+["dance", "Which DJ trio released \"Don't You Worry Child\"?", "Swedish House Mafia"],
+["dance", "Which DJ released \"Clarity\" in 2012?", "Zedd"],
+["dance", "Armin van Buuren is best known for which genre?", "Trance"],
+["dance", "What does EDM stand for?", "Electronic dance music"],
+["dance", "Who produced Donna Summer's \"I Feel Love\"?", "Giorgio Moroder"],
+["dance", "Name either member of Daft Punk.", "Thomas Bangalter or Guy-Manuel de Homem-Christo"],
+["dance", "In what year did Daft Punk split up?", "2021"],
+["dance", "Which singer sang on Avicii's \"Wake Me Up\"?", "Aloe Blacc"],
+["dance", "DJ Peggy Gou comes from which country?", "South Korea"],
+["dance", "Which DJ made \"Turn Down for What\" with Lil Jon?", "DJ Snake"],
+["dance", "What do DJs call matching the tempos of two tracks?", "Beatmatching"],
+["dance", "On a DJ mixer, what does the crossfader do?", "Blends between two tracks"],
+["dance", "Which duo released \"Hey Boy Hey Girl\"?", "The Chemical Brothers"],
+["indie", "Which Radiohead song from 1992 was their first big hit?", "\"Creep\""],
+["indie", "What was Arcade Fire's 2004 debut album?", "Funeral"],
+["indie", "Which band released \"Bitter Sweet Symphony\"?", "The Verve"],
+["indie", "Which Blur song has a famous \"woo-hoo\" chorus?", "\"Song 2\""],
+["indie", "Who is the frontman of Pulp?", "Jarvis Cocker"],
+["indie", "Which Strokes song from 2001 is their signature hit?", "\"Last Nite\""],
+["indie", "The Black Keys are a duo of which two musicians?", "Dan Auerbach and Patrick Carney"],
+["indie", "Which band released \"Ho Hey\"?", "The Lumineers"],
+["indie", "Who is the frontman of Bon Iver?", "Justin Vernon"],
+["indie", "Which Icelandic band released \"Little Talks\"?", "Of Monsters and Men"],
+["indie", "Which Scottish band released \"Chelsea Dagger\"?", "The Fratellis"],
+["indie", "Which Swedish trio released \"Young Folks\"?", "Peter Bjorn and John"],
+["indie", "Who is the singer of The Cure?", "Robert Smith"],
+["indie", "Which band released \"Shut Up and Dance\" in 2014?", "Walk the Moon"],
+["indie", "Which Australian singer released \"Riptide\"?", "Vance Joy"],
+["indie", "Karen O fronts which band?", "Yeah Yeah Yeahs"],
+["indie", "Which band released \"Chasing Cars\"?", "Snow Patrol"],
+["indie", "Which band released \"Use Somebody\"?", "Kings of Leon"],
+["indie", "Who released \"Video Games\" in 2011?", "Lana Del Rey"],
+["indie", "Which band released \"Sweater Weather\"?", "The Neighbourhood"],
+["indie", "Which Manchester band released \"I Am the Resurrection\"?", "The Stone Roses"],
+["indie", "Arctic Monkeys' debut album won which UK prize in 2006?", "The Mercury Prize"],
+["classics", "What was the Beatles' 1967 concept album?", "Sgt. Pepper's Lonely Hearts Club Band"],
+["classics", "Name all four Beatles.", "John, Paul, George and Ringo"],
+["classics", "Who was called the \"Queen of Rock 'n' Roll\"?", "Tina Turner"],
+["classics", "Which Beach Boys song from 1966 is a pocket symphony?", "\"Good Vibrations\""],
+["classics", "Which singer was born Reginald Dwight?", "Elton John"],
+["classics", "Which ABBA song is about a 17-year-old on the dance floor?", "\"Dancing Queen\""],
+["classics", "Which Bee Gees song plays as John Travolta struts down the street?", "\"Stayin' Alive\""],
+["classics", "Who wrote and sang \"Jolene\"?", "Dolly Parton"],
+["classics", "What was Jimi Hendrix's band called?", "The Jimi Hendrix Experience"],
+["classics", "Who sang \"Ring of Fire\"?", "Johnny Cash"],
+["classics", "Which singer was nicknamed \"Ol' Blue Eyes\"?", "Frank Sinatra"],
+["classics", "Who released \"Like a Rolling Stone\" in 1965?", "Bob Dylan"],
+["classics", "Which Rolling Stones song is named after a colour?", "\"Paint It Black\""],
+["classics", "Sinatra, Dean Martin and who else led the Rat Pack?", "Sammy Davis Jr."],
+["classics", "Which jazz trumpeter was nicknamed \"Satchmo\"?", "Louis Armstrong"],
+["classics", "Which 1971 Don McLean song is about the death of Buddy Holly?", "\"American Pie\""],
+["classics", "Which Fleetwood Mac singer released \"Edge of Seventeen\"?", "Stevie Nicks"],
+["classics", "Who first recorded \"Hound Dog\", before Elvis?", "Big Mama Thornton", "In 1952."],
+["classics", "Which 1985 concert raised money for famine relief in Ethiopia?", "Live Aid"],
+["classics", "At which London stadium did Queen play their legendary Live Aid set?", "Wembley Stadium"],
+["classics", "\"Layla\" was recorded by Eric Clapton's band under what name?", "Derek and the Dominos"],
+["classics", "What is Eric Clapton's nickname?", "Slowhand"],
+["classics", "Who sang \"Lean on Me\" in 1972?", "Bill Withers"],
+["mzansi", "What was the title of Yvonne Chaka Chaka's debut album?", "I'm in Love with a DJ"],
+["mzansi", "Yvonne Chaka Chaka is known as the what of Africa?", "Princess of Africa"],
+["mzansi", "Hugh Masekela's 1968 US number one instrumental was called what?", "\"Grazing in the Grass\""],
+["mzansi", "Hugh Masekela's 1987 song calling for Nelson Mandela's release was called what?", "\"Bring Him Back Home\""],
+["mzansi", "What was Sipho \"Hotstix\" Mabuse's 1983 hit?", "\"Burn Out\""],
+["mzansi", "Prophets of da City's 1990 album Our World is called the first South African what?", "Hip-hop release"],
+["mzansi", "DJ Maphorisa and Kabza De Small team up under which name?", "Scorpion Kings"],
+["mzansi", "Which band released \"Doo Be Doo\"?", "Freshlyground"],
+["mzansi", "Jazz pianist Abdullah Ibrahim was earlier known as what?", "Dollar Brand"],
+["mzansi", "Which Pretoria-born rock band recorded \"Broken\" with Amy Lee?", "Seether"],
+["mzansi", "Which football star featured on TKZee's 1998 hit \"Shibobo\"?", "Benni McCarthy"],
+["mzansi", "Gqom music came out of which city?", "Durban"],
+["mzansi", "Who was the lead singer of Mango Groove?", "Claire Johnston"],
+["mzansi", "Which Brenda Fassie song was a huge 1980s hit?", "\"Weekend Special\""],
+["mzansi", "Ladysmith Black Mambazo sing in which a cappella style?", "Isicathamiya"],
+["mzansi", "What is Black Coffee's record label called?", "Soulistic Music"],
+["mzansi", "How old was Claire Johnston when she joined Mango Groove?", "17"],
+["mzansi", "Which singer had a big 2015 hit with \"Nomvula\"?", "Nathi"],
+["mzansi", "Which trio had the 2013 hit \"Jika\"?", "Mi Casa"],
+["swift", "In which year did Red first come out?", "2012"],
+["swift", "\"We Are Never Ever Getting Back Together\" is on which album?", "Red"],
+["swift", "Which Panic! at the Disco singer features on \"ME!\"?", "Brendon Urie"],
+["swift", "\"Cardigan\" is on which album?", "Folklore"],
+["swift", "\"Willow\" is on which album?", "Evermore"],
+["swift", "\"Karma\" and \"Lavender Haze\" are on which album?", "Midnights"],
+["swift", "\"Delicate\" and \"Gorgeous\" are on which album?", "Reputation"],
+["swift", "\"Mine\" and \"Back to December\" are on which album?", "Speak Now"],
+["swift", "\"Teardrops on My Guitar\" is on which album?", "Taylor Swift (her 2006 debut)"],
+["swift", "Which cat did Taylor play in the 2019 film Cats?", "Bombalurina"],
+["swift", "Who starred in All Too Well: The Short Film?", "Sadie Sink and Dylan O'Brien"],
+["swift", "What was her 2020 Netflix documentary called?", "Miss Americana"],
+["swift", "Which producer has worked with her since 1989?", "Jack Antonoff"],
+["swift", "Which band features on \"Florida!!!\"?", "Florence + the Machine"],
+["swift", "Who features on \"Snow on the Beach\"?", "Lana Del Rey"],
+["swift", "Which Snow Patrol singer duets on \"The Last Time\"?", "Gary Lightbody"],
+["swift", "Which Taylor song was written for The Hunger Games soundtrack?", "\"Safe & Sound\"", "With The Civil Wars."],
+["swift", "Which re-recorded album came out first, in 2021?", "Fearless (Taylor's Version)"],
+["swift", "Which magazine named her Person of the Year in 2023?", "Time"],
+["swift", "What is Taylor Swift's middle name?", "Alison"],
+["onedir", "In what year was One Direction formed?", "2010"],
+["onedir", "What was the lead single from Midnight Memories?", "\"Best Song Ever\""],
+["onedir", "What was the lead single from Four?", "\"Steal My Girl\""],
+["onedir", "What was their first single without Zayn?", "\"Drag Me Down\""],
+["onedir", "What was Harry Styles' debut solo single?", "\"Sign of the Times\""],
+["onedir", "What was Harry Styles' 2019 album called?", "Fine Line"],
+["onedir", "Which Grammy did \"Watermelon Sugar\" win?", "Best Pop Solo Performance"],
+["onedir", "Which member released \"Slow Hands\"?", "Niall Horan"],
+["onedir", "What was Niall Horan's 2023 album called?", "The Show"],
+["onedir", "Which talent show did Louis Tomlinson judge in 2018?", "The X Factor (UK)"],
+["onedir", "Harry Styles wore what on his history-making 2020 US Vogue cover?", "A dress", "He was the first solo man on the cover."],
+["onedir", "Which singer co-wrote \"Little Things\"?", "Ed Sheeran"],
+["onedir", "Up All Night made them the first UK group to do what?", "Debut at number one on the US albums chart"],
+["onedir", "Which song did they perform at the London 2012 Olympics closing ceremony?", "\"What Makes You Beautiful\""],
+["onedir", "What was their 2015 stadium tour called?", "On the Road Again Tour"],
+["onedir", "What was their 2013 world tour called?", "Take Me Home Tour"],
+["onedir", "Harry Styles starred with Florence Pugh in which 2022 film?", "Don't Worry Darling"],
+["onedir", "What was Zayn's 2016 debut album called?", "Mind of Mine"],
+["onedir", "Zayn and Taylor Swift duet on which Fifty Shades Darker song?", "\"I Don't Wanna Live Forever\""],
+["selena", "In what year was Selena Gomez born?", "1992"],
+["selena", "In which 2011 film does Selena get mistaken for an heiress in Europe?", "Monte Carlo"],
+["selena", "Selena starred with Vanessa Hudgens in which 2012 film?", "Spring Breakers"],
+["selena", "Which rapper features on Selena's 2017 song \"Fetish\"?", "Gucci Mane"],
+["selena", "Which pop star co-wrote \"Same Old Love\"?", "Charli XCX"],
+["selena", "What was the first Selena Gomez & the Scene album?", "Kiss & Tell", "2009."],
+["selena", "What was the second Selena Gomez & the Scene album?", "A Year Without Rain", "2010."],
+["selena", "What was the third and final Scene album?", "When the Sun Goes Down", "2011."],
+["selena", "Which rival pop star did Selena play on Hannah Montana?", "Mikayla"],
+["selena", "What is the mental-health platform Selena co-founded?", "Wondermind", "Co-founded in 2021."],
+["selena", "At 17, Selena became the youngest ambassador at the time for which organisation?", "UNICEF"],
+["selena", "Selena teamed up with which band on \"Let Somebody Go\"?", "Coldplay"],
+["selena", "What is Selena's character called in Only Murders in the Building?", "Mabel Mora"],
+["selena", "Which Rare Beauty product went viral on TikTok in 2022?", "Its liquid blush", "Soft Pinch Liquid Blush."],
+["selena", "In which 2010 film did Selena play Beezus?", "Ramona and Beezus"],
+["selena", "Which 2009 single became one of Selena Gomez & the Scene's biggest hits?", "\"Naturally\""],
+["pop", "Which Lady Gaga album and single from 2011 share the name Born This Way?", "Born This Way"],
+["pop", "How many members are in the Backstreet Boys?", "Five"],
+["pop", "Which Katy Perry song is the title track of her 2010 album?", "\"Teenage Dream\""],
+["pop", "Who released \"Rolling in the Deep\"?", "Adele"],
+["pop", "Who released \"Stay with Me\" in 2014?", "Sam Smith"],
+["pop", "Camila Cabello found fame in which girl group?", "Fifth Harmony"],
+["pop", "Who sang \"Señorita\" with Camila Cabello in 2019?", "Shawn Mendes"],
+["pop", "Who released \"Material Girl\" in 1985?", "Madonna"],
+["pop", "Which pop star's real name is Peter Hernandez?", "Bruno Mars"],
+["pop", "Pharrell's \"Happy\" was written for which animated film?", "Despicable Me 2"],
+["pop", "Which song from A Star Is Born won the Oscar for Best Original Song?", "\"Shallow\""],
+["pop", "Which 1998 Cher hit made Auto-Tune famous?", "\"Believe\""],
+["pop", "Kelly Clarkson won the first season of which show?", "American Idol"],
+["pop", "Who released \"Since U Been Gone\"?", "Kelly Clarkson"],
+["pop", "Shakira's \"Hips Don't Lie\" featured which rapper?", "Wyclef Jean"],
+["pop", "What was the Jonas Brothers' 2019 comeback single?", "\"Sucker\""],
+["pop", "Who released \"Good 4 U\" in 2021?", "Olivia Rodrigo"],
+["pop", "Benson Boone's 2024 breakout hit was called what?", "\"Beautiful Things\""],
+["rock", "Which Pink Floyd album from 1975 is a tribute to Syd Barrett?", "Wish You Were Here"],
+["rock", "Who sang lead on Van Halen's 1978 debut album?", "David Lee Roth"],
+["rock", "Which 1973 Aerosmith power ballad became their first major hit?", "\"Dream On\""],
+["rock", "Which band released \"Sweet Home Alabama\"?", "Lynyrd Skynyrd"],
+["rock", "Which band released \"Radioactive\" in 2012?", "Imagine Dragons"],
+["rock", "Which Coldplay song from 2008 shares its name with the album?", "\"Viva la Vida\""],
+["rock", "Which U2 song from The Joshua Tree is a big love ballad?", "\"With or Without You\""],
+["rock", "Which Red Hot Chili Peppers song is about loneliness in Los Angeles?", "\"Under the Bridge\""],
+["rock", "Which band released \"Black Dog\" in 1971?", "Led Zeppelin"],
+["rock", "What is Ozzy Osbourne's nickname?", "The Prince of Darkness"],
+["rock", "Who is Paramore's lead singer?", "Hayley Williams"],
+["rock", "Which band released \"Bring Me to Life\"?", "Evanescence"],
+["rock", "Which German band released \"Wind of Change\"?", "Scorpions"],
+["rock", "Which singer's surname is also his band's name: Jon ___?", "Bon Jovi"],
+["rock", "Eddie Van Halen's solo \"Eruption\" showcased which guitar technique?", "Tapping (finger-tapping)"],
+["rock", "Which British band released \"Parklife\" in 1994?", "Blur"],
+["hiphop", "Jay-Z's \"Empire State of Mind\" featured which singer?", "Alicia Keys"],
+["hiphop", "Who released \"California Love\" with Dr. Dre?", "2Pac (Tupac Shakur)"],
+["hiphop", "Which Dr. Dre song featuring Snoop Dogg opens with a famous piano riff?", "\"Still D.R.E.\""],
+["hiphop", "Who released \"Lollipop\" in 2008?", "Lil Wayne"],
+["hiphop", "Who released \"Hot in Herre\" in 2002?", "Nelly"],
+["hiphop", "Nelly comes from which US city?", "St. Louis"],
+["hiphop", "Who released \"Gangsta's Paradise\" in 1995?", "Coolio"],
+["hiphop", "Who released \"Super Bass\" in 2011?", "Nicki Minaj"],
+["hiphop", "Which group released \"Fight the Power\"?", "Public Enemy"],
+["hiphop", "What does Flavor Flav famously wear around his neck?", "A big clock"],
+["hiphop", "Who released \"Ice Ice Baby\"?", "Vanilla Ice"],
+["hiphop", "Who released \"U Can't Touch This\"?", "MC Hammer"],
+["hiphop", "Which rapper made \"Thrift Shop\" with Ryan Lewis?", "Macklemore"],
+["hiphop", "Who released \"Lucid Dreams\" in 2018?", "Juice WRLD"],
+["hiphop", "Who released \"XO Tour Llif3\"?", "Lil Uzi Vert"],
+["hiphop", "Cardi B's \"WAP\" featured which rapper?", "Megan Thee Stallion"],
+["hiphop", "Which Doechii album won Best Rap Album at the 2025 Grammys?", "Alligator Bites Never Heal"],
+["hiphop", "Which hip-hop style from Atlanta is built on 808s and rapid hi-hats?", "Trap"],
+["rnb", "Who released \"If I Ain't Got You\"?", "Alicia Keys"],
+["rnb", "Who released \"U Got It Bad\" in 2001?", "Usher"],
+["rnb", "Who released \"Pony\" in 1996?", "Ginuwine"],
+["rnb", "Mariah Carey is famous for hitting notes in which very high range?", "The whistle register"],
+["rnb", "Who released \"Adorn\" in 2012?", "Miguel"],
+["rnb", "Who released \"Redbone\" in 2016?", "Childish Gambino"],
+["rnb", "Solange, who released \"Cranes in the Sky\", is whose sister?", "Beyoncé"],
+["rnb", "What was Michael Jackson's family band called?", "The Jackson 5"],
+["rnb", "Which neo-soul singer is known for the song \"Golden\"?", "Jill Scott"],
+["rnb", "Justin Bieber's 2021 hit \"Peaches\" featured Giveon and who else?", "Daniel Caesar"],
+["rnb", "Which Amy Winehouse album came out in 2006?", "Back to Black"],
+["rnb", "Singer Tems comes from which country?", "Nigeria"],
+["rnb", "Which Wizkid song featuring Tems became a global hit?", "\"Essence\""],
+["rnb", "Who sang \"Die with a Smile\" with Lady Gaga?", "Bruno Mars"],
+["rnb", "Victoria Monét won Best New Artist at which year's Grammys?", "2024"],
+["rnb", "Which Usher album from 2004 includes \"Yeah!\" and \"Burn\"?", "Confessions"],
+["dance", "Which Avicii track from 2011 became a festival anthem?", "\"Levels\""],
+["dance", "Which duo made \"Latch\" with Sam Smith?", "Disclosure"],
+["dance", "Which group released \"Rhythm Is a Dancer\"?", "Snap!"],
+["dance", "Who released \"What Is Love\" in 1993?", "Haddaway"],
+["dance", "Who released the dream trance instrumental \"Children\" in 1995?", "Robert Miles"],
+["dance", "Which band released \"Blue Monday\" in 1983?", "New Order"],
+["dance", "Skrillex and Diplo made \"Where Are Ü Now\" under which name?", "Jack Ü"],
+["dance", "Fred again.. named his album series after what?", "Actual Life"],
+["dance", "Which DJ released \"Losing It\" in 2018?", "Fisher"],
+["dance", "Who made \"Cola\" with Elderbrook?", "CamelPhat"],
+["dance", "Ultra Music Festival takes place in which city?", "Miami"],
+["dance", "What is a \"four-on-the-floor\" beat?", "A kick drum on every beat"],
+["dance", "\"Music Sounds Better with You\" was released under which group name?", "Stardust"],
+["dance", "Which Swedish DJ released \"Call On Me\" in 2004?", "Eric Prydz"],
+["dance", "Which group made \"Rather Be\" with Jess Glynne?", "Clean Bandit"],
+["dance", "Sónar festival takes place in which city?", "Barcelona"],
+["dance", "Calvin Harris's 2014 hit is named after which season?", "\"Summer\""],
+["indie", "Which band released \"Float On\" in 2004?", "Modest Mouse"],
+["indie", "Which band released \"Such Great Heights\"?", "The Postal Service"],
+["indie", "Which band had a 2000 hit with \"Teenage Dirtbag\"?", "Wheatus"],
+["indie", "Which band released \"Somebody Else\" in 2016?", "The 1975"],
+["indie", "Which band released \"The Funeral\" in 2006?", "Band of Horses"],
+["indie", "Which band released \"Dog Days Are Over\"?", "Florence + the Machine"],
+["indie", "Which band released \"There Is a Light That Never Goes Out\"?", "The Smiths"],
+["indie", "Which band released \"Love Will Tear Us Apart\"?", "Joy Division"],
+["indie", "Which band released \"Common People\"?", "Pulp"],
+["indie", "Which band released \"Don't Look Back in Anger\"?", "Oasis"],
+["indie", "Who released \"Motion Sickness\" in 2017?", "Phoebe Bridgers"],
+["indie", "Which band released \"Breezeblocks\"?", "alt-J"],
+["indie", "Which band released \"Tongue Tied\" in 2011?", "Grouplove"],
+["indie", "Which New Zealand band released \"Young Blood\"?", "The Naked and Famous"],
+["indie", "Which band released \"Do You Realize??\"?", "The Flaming Lips"],
+["indie", "Who released \"Seventeen Going Under\" in 2021?", "Sam Fender"],
+["indie", "Which band released \"A-Punk\"?", "Vampire Weekend"],
+["indie", "Which White Stripes album from 2003 includes \"Seven Nation Army\"?", "Elephant"],
+["classics", "Who released \"Johnny B. Goode\"?", "Chuck Berry"],
+["classics", "Who sang \"What a Wonderful World\"?", "Louis Armstrong"],
+["classics", "Which Beatles album shows the band on a zebra crossing?", "Abbey Road"],
+["classics", "Who sang \"I Will Survive\"?", "Gloria Gaynor"],
+["classics", "Who released \"Piano Man\"?", "Billy Joel"],
+["classics", "Which band released \"Hey Jude\"?", "The Beatles"],
+["classics", "Which Motown group sang \"Stop! In the Name of Love\"?", "The Supremes"],
+["classics", "Which David Bowie song is about astronaut Major Tom?", "\"Space Oddity\""],
+["classics", "Who released \"Rocket Man\" in 1972?", "Elton John"],
+["classics", "Which group released \"Y.M.C.A.\"?", "Village People"],
+["classics", "Which group released \"Le Freak\"?", "Chic"],
+["classics", "Who released \"Tutti Frutti\" in 1955?", "Little Richard"],
+["classics", "Which band released \"Born to Be Wild\"?", "Steppenwolf"],
+["classics", "Which Fleetwood Mac song from Rumours did Lindsey Buckingham write?", "\"Go Your Own Way\""],
+["classics", "Who released \"Brown Eyed Girl\"?", "Van Morrison"],
+["classics", "In which year did the Beatles break up?", "1970"],
+["classics", "Who released \"Heartbreak Hotel\" in 1956?", "Elvis Presley"],
+["mzansi", "Rebecca Malope is a star of which genre?", "Gospel"],
+["mzansi", "Who is the lead singer of Bongo Maffin?", "Thandiswa Mazwai"],
+["mzansi", "Which singer released \"Loliwe\" in 2011?", "Zahara"],
+["mzansi", "Black Motion is best known for which style?", "Afro-house"],
+["mzansi", "Prophets of da City pioneered hip-hop in which city?", "Cape Town"],
+["mzansi", "Which singer features on Black Coffee's song \"Buya\"?", "Bucie"],
+["mzansi", "Which Nigerian star featured on the remix of Focalistic's \"Ke Star\"?", "Davido"],
+["mzansi", "What is Tyla's 2024 debut album called?", "TYLA"],
+["mzansi", "Which kwaito star is called the \"King of Kwaito\"?", "Arthur Mafokate"],
+["mzansi", "Kwela music is mostly played on which instrument?", "The pennywhistle"],
+["mzansi", "Mahlathini and the Mahotella Queens are stars of which genre?", "Mbaqanga"],
+["mzansi", "Which Karen Zoid song from her 2001 debut album became iconic in South Africa?", "\"Afrikaners is Plesierig\""],
+["mzansi", "Which group released \"Ndihamba Nawe\"?", "Mafikizolo"],
+["mzansi", "Who wrote \"Grazing in the Grass\", first recorded by Hugh Masekela?", "Philemon Hou"],
+["mzansi", "Amapiano started in which country?", "South Africa"]
+];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let S;
+const ALL=Object.keys(G);
+const mk=(name,genres)=>({name,genres:(genres||ALL).filter(g=>G[g])});
+const norm=ps=>(Array.isArray(ps)&&ps.length?ps:["Player 1"]).map(p=>typeof p==="string"?mk(p,null):mk(p.name,p.genres));
+const fresh=()=>({muted:false,borrowed:false,screen:"setup",players:[mk("Player 1")],sel:0,target:10,hide:false,scores:[],turn:0,used:[],q:-1,shown:false,renaming:false});
+const save=()=>{try{localStorage.setItem("mt-setup2",JSON.stringify({players:S.players,target:S.target,hide:S.hide,muted:S.muted}));sessionStorage.setItem("mt-used",JSON.stringify(S.used))}catch(e){}};
+
+function start(d){
+  S=fresh();
+  if(d&&d.screen)Object.assign(S,d);
+  else{try{const o=JSON.parse(localStorage.getItem("mt-setup2")||localStorage.getItem("mt-setup")||"{}");
+    if(o.players)S.players=o.players.map(p=>typeof p==="string"?mk(p,o.genres||null):p);
+    if(o.target)S.target=o.target;S.hide=!!o.hide;S.muted=!!o.muted;S.used=JSON.parse(sessionStorage.getItem("mt-used")||"[]")}catch(e){}}
+  S.players=norm(S.players);S.sel=Math.min(S.sel|0,S.players.length-1);
+  if(S.screen==="play"&&!Q[S.q])S.screen="setup";
+  bind();render();
+}
+
+const counts=()=>{const c={};Q.forEach(q=>c[q[0]]=(c[q[0]]||0)+1);return c};
+const ready=()=>S.players.length&&S.players.every(p=>p.genres.length);
+const label=p=>p.genres.length===ALL.length?"All":p.genres.length?p.genres.length+" picked":"None yet";
+
+function renderSetup(){
+  const c=counts(),p=S.players[S.sel],all=p.genres.length===ALL.length;
+  $("players").innerHTML=S.players.map((x,i)=>`<button class="tab" role="tab" data-tab="${i}" aria-selected="${i===S.sel}">${esc(x.name)}<small>${label(x)}</small></button>`).join("");
+  $("pickTitle").innerHTML=S.renaming
+    ?`<form class="row" id="renameForm"><input type="text" id="renameIn" maxlength="18" value="${esc(p.name)}" aria-label="New name"><button class="btn" type="submit">Save</button></form>`
+    :`${esc(p.name)}'s genres`;
+  if(S.renaming){const i=$("renameIn");i.focus();i.select()}
+  $("remove").classList.toggle("hide",S.players.length<2);
+  $("copyAll").classList.toggle("hide",S.players.length<2);
+  $("chips").innerHTML=`<button class="chip all" data-g="all" aria-pressed="${all}">All genres</button>`+
+    ALL.map(k=>`<button class="chip" data-g="${k}" style="--c:${G[k].c}" aria-pressed="${p.genres.includes(k)}">${esc(G[k].n)}<small>${c[k]}</small></button>`).join("");
+  $("target").textContent=S.target;$("hideAns").checked=S.hide;
+  const left=Q.length-S.used.length;
+  $("usedNote").innerHTML=`${left} of ${Q.length} questions left this session. No repeats until you reset.`+(S.used.length?` <button class="ghost" id="resetUsed">Reset</button>`:"");
+  const ok=ready()&&left>0;$("go").disabled=!ok;$("go").style.opacity=ok?1:.5;
+  $("go").textContent=left<=0?"All questions used, reset below":ok?"Let's play":"Pick genres for everyone";
+}
+
+function renderPlay(){
+  const q=Q[S.q],g=G[q[0]],p=S.players[S.turn];
+  $("score").innerHTML=S.players.map((x,i)=>`<span class="sc ${i===S.turn?"on":""}">${esc(x.name)}<b>${S.scores[i]}</b></span>`).join("");
+  $("turn").innerHTML=`${esc(p.name)}, you're up!<div class="mine">${p.genres.length===ALL.length?"All genres":p.genres.map(k=>esc(G[k].n)).join(" · ")}</div>`;
+  $("borrow").textContent=S.borrowed?`${p.name}'s genres are all used up, so this one's from another genre.`:"";
+  const hidden=S.hide&&!S.shown;
+  $("card").style.setProperty("--c",g.c);
+  $("card").innerHTML=`<span class="genre">${esc(g.n)}</span><p>${esc(q[1])}</p>`+
+    (hidden?"":`<div class="ans"><small>Answer</small><strong>${esc(q[2])}</strong>${q[3]?`<em>${esc(q[3])}</em>`:""}</div>`);
+  $("peek").classList.toggle("hide",!hidden);
+  const left=Q.filter((x,i)=>p.genres.includes(x[0])&&!S.used.includes(i)).length;
+  $("left").textContent=`${left} unasked in ${p.name}'s genres · ${Q.length-S.used.length} overall`;
+}
+
+function renderEnd(){
+  const order=S.players.map((p,i)=>[p.name,S.scores[i]]).sort((a,b)=>b[1]-a[1]);
+  const top=order[0][1],tied=order.filter(o=>o[1]===top);
+  $("winner").textContent=tied.length>1?"It's a tie!":order[0][0];
+  $("end").querySelector(".tag").textContent=S.outOf?"Every question has been asked! And the winner is…":"And the winner is…";
+  $("board").innerHTML=order.map(([p,s])=>`<div class="line"><span>${esc(p)}</span><b>${s}</b></div>`).join("");
+}
+
+function render(){
+  drawMute();
+  ["setup","handoff","play","end"].forEach(s=>$(s).classList.toggle("hide",S.screen!==s));
+  if(S.screen==="setup")renderSetup();
+  if(S.screen==="play")renderPlay();
+  if(S.screen==="end")renderEnd();
+  if(S.screen==="handoff"){$("nextName").textContent=S.players[S.turn].name;$("letsgo").focus()}
+}
+
+function draw(){
+  const gs=S.players[S.turn].genres,free=Q.map((q,i)=>i).filter(i=>!S.used.includes(i));
+  if(!free.length){S.outOf=true;return false}
+  let pool=free.filter(i=>gs.includes(Q[i][0]));
+  S.borrowed=!pool.length;if(S.borrowed)pool=free;
+  S.q=pool[Math.random()*pool.length|0];S.used.push(S.q);S.shown=false;save();return true;
+}
+
+function newGame(){
+  S.scores=S.players.map(()=>0);S.turn=0;S.q=-1;S.outOf=false;
+  if(!draw()){S.screen="setup";render();return}
+  sfx("start");S.screen="handoff";S.renaming=false;save();render();scrollTo(0,0);
+}
+function next(){S.turn=(S.turn+1)%S.players.length;
+  if(!draw()){S.screen="end";sfx("win");render();return}
+  setTimeout(()=>sfx("whoosh"),350);S.screen="handoff";render();scrollTo(0,0)}
+
+let ac;
+const ctx=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();return ac}catch(e){return null}};
+function tone(f,t0,d,type="square",v=.18,f2){const a=ctx();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function noise(t0,d,v=.15,hp=800){const a=ctx();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);
+  for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;const n=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime+t0;
+  n.buffer=b;f.type="bandpass";f.frequency.setValueAtTime(hp,t);f.frequency.exponentialRampToValueAtTime(hp*4,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(f).connect(g).connect(a.destination);n.start(t)}
+const SFX={
+  tap:()=>tone(660,0,.07,"triangle",.12),
+  yes:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.18,"square",.12)),
+  no:()=>{tone(180,0,.45,"sawtooth",.16,90);tone(185,0,.45,"square",.08,95)},
+  whoosh:()=>noise(0,.35,.25,400),
+  reveal:()=>{tone(880,0,.08,"triangle",.12);tone(1320,.07,.12,"triangle",.1)},
+  go:()=>{noise(0,.12,.2,2000);tone(392,0,.1,"square",.12);tone(784,.08,.18,"square",.12)},
+  start:()=>[392,523,659].forEach((f,i)=>tone(f,i*.1,.14,"square",.1)),
+  skip:()=>tone(500,0,.15,"triangle",.12,250),
+  win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.12,i===5?.6:.16,"square",.13))
+};
+const sfx=k=>{if(!S.muted)try{SFX[k]()}catch(e){}};
+const ICON={on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+ off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
+const drawMute=()=>{$("mute").innerHTML=S.muted?ICON.off:ICON.on;$("mute").setAttribute("aria-label",S.muted?"Sound off":"Sound on");$("mute").setAttribute("aria-pressed",S.muted)};
+
+function flash(t,c){const f=$("flash");f.innerHTML=`<span style="color:${c}">${t}</span>`;setTimeout(()=>f.innerHTML="",700)}
+
+function bind(){
+  $("players").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;S.sel=+b.dataset.tab;S.renaming=false;renderSetup()};
+  $("players").onkeydown=e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const n=S.players.length;
+    S.sel=(S.sel+(e.key==="ArrowRight"?1:n-1))%n;S.renaming=false;renderSetup();$("players").querySelector(`[data-tab="${S.sel}"]`).focus()};
+  $("chips").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;const g=b.dataset.g,p=S.players[S.sel];
+    if(g==="all")p.genres=p.genres.length===ALL.length?[]:ALL.slice();
+    else p.genres=p.genres.includes(g)?p.genres.filter(x=>x!==g):ALL.filter(x=>x===g||p.genres.includes(x));
+    save();renderSetup()};
+  $("copyAll").onclick=()=>{const gs=S.players[S.sel].genres;S.players.forEach(p=>p.genres=gs.slice());save();renderSetup()};
+  $("remove").onclick=()=>{if(S.players.length<2)return;S.players.splice(S.sel,1);S.sel=Math.max(0,S.sel-1);save();renderSetup()};
+  $("rename").onclick=()=>{S.renaming=!S.renaming;renderSetup()};
+  $("pickTitle").onsubmit=e=>{e.preventDefault();const v=$("renameIn").value.trim();if(v)S.players[S.sel].name=v;S.renaming=false;save();renderSetup()};
+  $("addForm").onsubmit=e=>{e.preventDefault();const v=$("newName").value.trim();if(!v)return;
+    if(S.players.length===1&&S.players[0].name==="Player 1")S.players=[];
+    S.players.push(mk(v));S.sel=S.players.length-1;$("newName").value="";save();renderSetup()};
+  $("minus").onclick=()=>{S.target=Math.max(1,S.target-1);save();renderSetup()};
+  $("plus").onclick=()=>{S.target=Math.min(50,S.target+1);save();renderSetup()};
+  $("hideAns").onchange=e=>{S.hide=e.target.checked;save()};
+  $("go").onclick=()=>ready()&&newGame();
+  $("peek").onclick=()=>{S.shown=true;sfx("reveal");renderPlay()};
+  $("mute").onclick=()=>{S.muted=!S.muted;save();drawMute();sfx("tap")};
+  $("usedNote").onclick=e=>{if(e.target.id!=="resetUsed")return;S.used=[];save();sfx("skip");renderSetup()};
+  $("setup").addEventListener("click",e=>{if(e.target.closest("button")&&e.target.id!=="go"&&e.target.id!=="resetUsed")sfx("tap")});
+  $("yes").onclick=()=>{S.scores[S.turn]++;flash("Nice!","var(--ok)");sfx("yes");
+    if(S.scores[S.turn]>=S.target){S.screen="end";setTimeout(()=>sfx("win"),400);render();return}next()};
+  $("no").onclick=()=>{flash("Nope!","var(--no)");sfx("no");next()};
+  $("skip").onclick=()=>{if(!draw()){S.screen="end";sfx("win");render();return}sfx("skip");render()};
+  $("quit").onclick=()=>{S.screen="end";sfx("win");render()};
+  $("letsgo").onclick=()=>{S.screen="play";sfx("go");render()};
+  $("again").onclick=newGame;
+  $("home").onclick=()=>{S.screen="setup";S.outOf=false;render()};
+  addEventListener("keydown",e=>{if(S.screen!=="play"||e.target.tagName==="INPUT")return;
+    if(e.key==="y")$("yes").click();
+    if(e.key==="n")$("no").click();
+    if(e.key===" "&&S.hide&&!S.shown){e.preventDefault();$("peek").click()}});
+}
+
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
