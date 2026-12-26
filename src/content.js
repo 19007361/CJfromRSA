@@ -98,6 +98,12 @@ export const site = {
       dark: true,
       href: '/games/yahtzee',
     },
+    {
+      title: 'Music trivia',
+      image: '/games/music-trivia.jpg',
+      background: '#ffd23f',
+      href: '/games/music-trivia',
+    },
   ],
 
   // PLACEHOLDER
