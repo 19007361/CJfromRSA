@@ -1,0 +1,1097 @@
+.yz-page {
+  margin-top: 0;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 12px 48px;
+  box-sizing: border-box;
+  background: #1e4d2b;
+}
+
+.yz-title {
+  margin: 0;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.yz-rules {
+  width: 100%;
+  max-width: 460px;
+  box-sizing: border-box;
+}
+
+.yz-rules-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #1e4d2b;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.yz-rules-toggle:hover {
+  background: #fff;
+}
+
+.yz-rules-caret {
+  font-size: 1.8rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.yz-rules-caret.open {
+  transform: rotate(180deg);
+}
+
+.yz-rules-body {
+  background: #fff;
+  border-radius: 0 0 12px 12px;
+  margin-top: 4px;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  color: #1c2333;
+  font-size: 0.85rem;
+  text-align: left;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.yz-rules-body ul {
+  margin: 0;
+  padding-left: 1.4em !important; /* template.css zeroes ul padding with !important */
+  list-style-type: disc;
+  display: block;
+}
+
+.yz-rules-body ul li {
+  display: list-item;
+  font-size: 0.85rem;
+  margin: 0 0 6px;
+  width: auto;
+}
+
+.yz-rules-body ul li:last-child {
+  margin-bottom: 0;
+}
+
+.yz-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  max-width: 460px;
+  box-sizing: border-box;
+}
+
+.yz-tab-strip {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  padding-bottom: 0;
+}
+
+.yz-tab {
+  flex: 1 1 0;
+  min-width: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 7px 4px;
+  border-radius: 12px 12px 0 0;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1c2333;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.yz-tab.active {
+  background: #fff;
+  border-bottom-color: #2ecc71;
+}
+
+.yz-tab-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.yz-tab-total {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2456a6;
+}
+
+.yz-tabs-top + .yz-sheet {
+  margin-top: -16px;
+}
+
+.yz-card-wrap + .yz-tabs-bottom {
+  margin-top: -16px;
+}
+
+/* Table sits flush under the sheet above it. */
+.yz-sheet + .yz-card-wrap {
+  margin-top: -16px;
+}
+
+.yz-tabs-bottom .yz-tab {
+  border-radius: 0 0 12px 12px;
+  border-bottom: none;
+  border-top: 3px solid transparent;
+}
+
+.yz-tabs-bottom .yz-tab.active {
+  border-top-color: #2ecc71;
+}
+
+.yz-tabs-bottom .yz-tab-name {
+  font-size: 0.9rem;
+}
+
+.yz-tabs-bottom .yz-tab-total {
+  font-size: 1rem;
+}
+
+.yz-sheet + .yz-tabs-bottom {
+  margin-top: -16px;
+}
+
+.yz-arrow {
+  flex: none;
+  width: 40px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #1e4d2b;
+  font-size: 1.5rem;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.yz-arrow:hover {
+  background: #fff;
+}
+
+.yz-sheet {
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  padding: 12px 12px 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+
+.yz-sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: -12px -12px 0;
+}
+
+.yz-name-badge {
+  background: #1e4d2b;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: 0 0 12px 0;
+  max-width: 60%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yz-total-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #eef4ff;
+  color: #1c2333;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 6px 18px 8px;
+  border-radius: 0 0 0 12px;
+  white-space: nowrap;
+}
+
+.yz-total-eyebrow {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #5b7bc0;
+}
+
+.yz-palette {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.yz-add-die {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  border-radius: 12px;
+  border: 1px dashed #9db9e8;
+  background: #f4f6fb;
+  color: #2456a6;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  padding: 6px 2px 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+.yz-add-die:hover:not(:disabled) {
+  background: #dfeaff;
+}
+
+.yz-add-die:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.yz-add-die:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.yz-add-die-plus {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.yz-hand {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  min-height: 48px;
+  flex-wrap: wrap;
+}
+
+.yz-hand-die {
+  flex: 0 1 48px;
+  max-width: 56px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 2px solid #d7e5ff;
+  background: #eef4ff;
+  color: #2456a6;
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+  padding: 0;
+}
+
+.yz-hand-die:active {
+  transform: scale(0.94);
+}
+
+.yz-fullscreen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  background: #f4f6fb;
+  color: #1c2333;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 9px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.yz-fullscreen-btn:hover {
+  background: #e2e4ea;
+}
+
+.yz-fullscreen-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.yz-fullscreen .yz-fullscreen-btn {
+  display: none;
+}
+
+.yz-exit-fullscreen {
+  display: none;
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 2001;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #1e4d2b;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.yz-fullscreen .yz-exit-fullscreen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yz-exit-fullscreen .material-symbols-outlined {
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.yz-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  margin: 0;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  height: 100dvh;
+  overflow-y: auto;
+}
+
+.yz-fullscreen .yz-title,
+.yz-fullscreen .yz-rules,
+.yz-fullscreen .yz-tabs-top,
+.yz-fullscreen .yz-setup {
+  display: none;
+}
+
+.yz-card-wrap {
+  width: 100%;
+  max-width: 460px;
+  overflow-x: auto;
+  border-radius: 4px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  background: #fff;
+  border: 3px solid #111;
+  outline: 2px solid #fff;
+  box-sizing: border-box;
+}
+
+.yz-card {
+  width: 100%;
+  min-width: 0; /* never force wider than the screen */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #111;
+}
+
+.yz-card th,
+.yz-card td {
+  border: none;
+  border-bottom: 1px solid #111;
+  border-right: 1px solid #111;
+  padding: 2px 4px;
+  font-size: calc(0.95rem * var(--yz-font-scale, 1));
+  line-height: 1.25;
+}
+
+.yz-card thead th {
+  border-top: 1px solid #111;
+}
+
+.yz-card th:first-child,
+.yz-card td:first-child {
+  border-left: 1px solid #111;
+}
+
+.yz-card th:not(:first-child),
+.yz-card td:not(:first-child) {
+  width: 56px;
+  max-width: 56px;
+}
+
+.yz-card th:first-child,
+.yz-card td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.yz-card td:first-child {
+  background: #fff;
+}
+
+.yz-card th {
+  font-weight: 800;
+  background: #f4f4f4;
+  min-width: 30px;
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+.yz-card thead th:first-child {
+  z-index: 2;
+}
+
+.yz-card th.active-col {
+  background: #e6f9ee;
+}
+
+.yz-card td.yz-cat {
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.yz-cat-sub {
+  font-size: calc(0.72rem * var(--yz-font-scale, 1));
+  font-weight: 400;
+  color: #888;
+  white-space: nowrap;
+  margin-left: 6px;
+}
+
+.yz-card tr.calc-row td {
+  font-weight: 800;
+  background: #f4f4f4;
+}
+
+.yz-cell {
+  position: relative; /* holds the invisible zero tap target */
+  text-align: center;
+}
+
+.yz-cell.active-col {
+  background: #f2fbf5;
+}
+
+.yz-cell.filled {
+  font-weight: 800;
+  background: #dcefe2;
+  color: #111;
+}
+
+.yz-suggest {
+  width: 100%;
+  border: 1px solid #e8b90f;
+  border-radius: 8px;
+  background: #fff8e1;
+  color: #2456a6;
+  font-size: inherit;
+  font-weight: 800;
+  padding: 0 4px;
+  line-height: 1.2;
+  cursor: pointer;
+  text-shadow: 0 0 6px rgba(255, 200, 40, 0.9);
+  box-shadow: 0 0 10px rgba(255, 200, 40, 0.75);
+  transition: transform 0.08s ease;
+}
+
+.yz-suggest:active {
+  transform: scale(0.95);
+}
+
+.yz-result-backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1001;
+  padding: 0 24px 210px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.yz-result {
+  background: rgba(28, 35, 51, 0.94);
+  border-radius: 22px;
+  padding: 20px 30px;
+  max-width: 360px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.yz-result-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.yz-result-msg {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.yz-zero {
+  color: #ff6b6b;
+}
+
+.yz-winner-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1004;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.yz-announce {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.yz-winner {
+  background: linear-gradient(135deg, #fff8e1, #ffdf6b);
+  border: 3px solid #d4a017;
+  border-radius: 22px;
+  padding: 28px 30px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  color: #5d4037;
+  box-shadow: 0 0 70px rgba(255, 193, 7, 0.8), 0 12px 32px rgba(0, 0, 0, 0.4);
+  animation: yz-pop 0.35s ease;
+}
+
+@keyframes yz-pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.yz-winner-trophy {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.yz-winner-text {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.yz-confetti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1005;
+}
+
+.yz-confetti-piece {
+  position: absolute;
+  top: -20px;
+  border-radius: 1px;
+  animation-name: yz-confetti-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.yz-confetti-piece.round {
+  border-radius: 50%;
+}
+
+@keyframes yz-confetti-fall {
+  to {
+    transform: translateY(112vh) rotate(720deg);
+  }
+}
+
+.yz-undo {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(114px + env(safe-area-inset-bottom, 0px));
+  z-index: 1003;
+  min-width: min(380px, calc(100vw - 48px));
+  border: none;
+  border-radius: 16px;
+  background: #1c2333;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  padding: 16px 24px 20px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.yz-undo-text {
+  position: relative;
+  z-index: 1;
+}
+
+.yz-undo-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(231, 76, 60, 0.45);
+  animation: yz-undo-drain 5s linear forwards;
+}
+
+@keyframes yz-undo-drain {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.yz-setup {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 16px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.yz-setup h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1c2333;
+  text-align: center;
+}
+
+.yz-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #444;
+}
+
+.yz-row[draggable="true"] {
+  cursor: grab;
+}
+
+.yz-row.dragging {
+  opacity: 0.4;
+}
+
+.yz-row.drop-target {
+  outline: 2px dashed #2456a6;
+  outline-offset: 2px;
+}
+
+.yz-drag-handle {
+  flex: none;
+  color: #999;
+  font-size: 1rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.yz-row input {
+  flex: 1;
+  border: 1px solid #d7e5ff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+
+.yz-row-delete {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f2f6;
+  color: #e74c3c;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.yz-row-delete:hover:not(:disabled) {
+  background: #e74c3c;
+  color: #fff;
+}
+
+.yz-row-delete:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.yz-add-player {
+  border: 2px dashed #2456a6;
+  border-radius: 12px;
+  background: #eef4ff;
+  color: #2456a6;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.yz-add-player:hover:not(:disabled) {
+  background: #dfeaff;
+}
+
+.yz-add-player:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.yz-reset {
+  border: none;
+  border-radius: 999px;
+  background: #f1f2f6;
+  color: #666;
+  font-weight: 700;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.yz-reset:hover {
+  background: #e2e4ea;
+}
+
+.yz-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.yz-confirm {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  max-width: 340px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  color: #1c2333;
+}
+
+.yz-confirm p {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+}
+
+.yz-confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.yz-confirm-yes {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 0;
+  font-weight: 800;
+  background: #2ecc71;
+  color: #fff;
+  cursor: pointer;
+}
+
+.yz-confirm-no {
+  flex: 1;
+  border: 1px solid #d7e5ff;
+  border-radius: 10px;
+  padding: 10px 0;
+  font-weight: 800;
+  background: #eef4ff;
+  color: #2456a6;
+  cursor: pointer;
+}
+
+/* Invisible tap target: scratch any open row for 0 (confirm popup follows). */
+.yz-zero-pick {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Middle of the sheet header: text-size button + full screen. */
+.yz-top-mid {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.yz-text-btn {
+  border: none;
+  border-radius: 10px;
+  background: #f4f6fb;
+  color: #1c2333;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.yz-font-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1c2333;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.yz-font-pop button {
+  min-width: 40px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: #1e4d2b;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.yz-font-pop button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Phones: header must fit name + Aa + full screen + total, so the full screen button goes icon-only. */
+@media (max-width: 420px) {
+  .yz-fullscreen-label {
+    display: none;
+  }
+}
+
+/* Score confirm: the category and value are the point of the popup, so they're big. */
+.yz-confirm-who {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.yz-confirm-cat {
+  margin-top: 2px;
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #1c2333;
+}
+
+.yz-confirm-value {
+  margin: 6px 0 14px;
+  font-size: 3.6rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #1e8a4c;
+}
+
+.yz-confirm-value.zero {
+  color: #d64545;
+}
+
+.yz-confirm p.yz-confirm-note {
+  margin: -6px 0 14px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.yz-score-confirm .yz-confirm-yes,
+.yz-score-confirm .yz-confirm-no {
+  padding: 14px 6px;
+  font-size: 1.05rem;
+}
+
+.yz-confirm-yes:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ✏️ edit mode */
+.yz-edit-btn.on {
+  background: #ffd54a;
+  box-shadow: 0 0 0 2px #e8b90f;
+}
+
+.yz-edit-banner {
+  width: 100%;
+  max-width: 460px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: -10px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 10px;
+  background: #fff3c4;
+  color: #5a4300;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.yz-edit-banner button {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  background: #1e4d2b;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.yz-card-wrap.editing {
+  outline-color: #ffd54a;
+}
+
+.yz-cell.edit {
+  position: relative;
+}
+
+.yz-edit-cell {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  padding: 0;
+  border: 1px dashed #c9a227;
+  border-radius: 6px;
+  background: rgba(255, 213, 74, 0.12);
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.yz-edit-now {
+  margin: 4px 0 10px;
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+.yz-edit-palette .yz-add-die {
+  font-size: 1.7rem;
+}
+
+.yz-edit-hand {
+  margin-top: 8px;
+  min-height: 48px;
+  justify-content: center;
+  align-items: center;
+}
+
+.yz-edit-hint {
+  font-size: 0.85rem;
+  color: #9aa1ad;
+}
+
+.yz-edit-remove {
+  margin-top: 10px;
+  width: 100%;
+  border: 1px solid #f3c0c0;
+  border-radius: 10px;
+  padding: 10px 0;
+  background: #fff1f1;
+  color: #c62828;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* bare ul/li from lists/template.css leak in globally — reset them here */
+ul.yz-uneven-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0 !important;
+}
+
+ul.yz-uneven-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 4px;
+  border-bottom: 1px solid #eef0f4;
+  font-size: 1rem;
+}
