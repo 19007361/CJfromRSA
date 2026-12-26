@@ -76,6 +76,16 @@ export const site = {
       image: '/games/millionaire.jpg',
       href: '/games/millionaire',
     },
+    {
+      title: '6-Dice score helper',
+      image: '/games/six-dice.jpg',
+      href: '/games/six-dice',
+    },
+    {
+      title: 'Yahtzee score helper',
+      image: '/games/yahtzee.jpg',
+      href: '/games/yahtzee',
+    },
   ],
 
   // PLACEHOLDER
