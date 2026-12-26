@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en-ZA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Millionaire score helper</title>
+<meta name="description" content="Score helper for a Millionaire quiz night: add players, move them up the ladder from R100 to R1,000,000 and cross off their lifelines.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#2038d2;--deep:#1527a0;--ink:#0d1550;--card:#fff;--hot:#ffdf3d;--red:#d92338;--line:#cfd6fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:8px}
+button{cursor:pointer;border:0;font-weight:700;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #ff8a00;outline-offset:2px}
+main{max-width:1160px;margin:auto;padding:24px 16px 48px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;font-weight:850;font-stretch:88%;margin:0 0 18px}
+#add{display:flex;gap:8px;max-width:560px}
+#add input{flex:1;background:#fff;color:var(--ink);border:0;padding:0 14px;height:52px}
+#add input::placeholder{color:#5661a0}
+#add button{background:var(--hot);color:var(--ink);padding:0 18px}
+.tools{display:flex;gap:8px;margin:10px 0 8px}
+.tools button{background:var(--deep);color:#fff;padding:0 16px}
+.wrap{display:grid;gap:24px;align-items:start}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.jump button{display:flex;align-items:center;gap:12px;background:var(--deep);color:#fff;padding:0 16px;height:52px;text-align:left}
+.jump span{flex:1}.jump svg{flex:none;width:24px;height:24px}.jump .ic{color:var(--hot);width:28px;height:28px}
+@media(max-width:559px){.jump button{gap:8px;padding:0 10px;height:56px;font-size:15px;line-height:1.2}.jump svg{width:18px;height:18px}.jump .ic{width:24px;height:24px}}
+</style>
+<h1>Millionaire scoreboard</h1>
+<form id="add"><label class="vh" for="who">Player name</label><input id="who" maxlength="24" placeholder="Player name" autocomplete="off" enterkeyhint="done"><button>Add player</button></form>
+<div class="tools"><button id="undo" type="button">Undo</button><button id="again" type="button">New game</button></div>
+<nav class="jump" aria-label="Jump to">
+<button id="goLad" type="button"><svg class="ic" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 2.500v23M20 2.500v23M8 7.500h12M8 14h12M8 20.500h12"/></svg><span>See the money ladder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+<button id="goPick" type="button"><svg class="ic" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3a11 11 0 0 0 0 22z" fill="currentColor"/><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.500"/></svg><span>50/50 picker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+</nav>
+<div class="wrap">
+<style>
+#cards{display:grid;gap:14px}
+@media(min-width:680px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.empty{background:var(--deep);border-radius:14px;padding:26px 20px;font-size:18px;margin:0;grid-column:1/-1}
+.card{background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px 14px}
+.top{display:flex;gap:6px;align-items:center}
+.top input{flex:1;border:0;background:transparent;font-size:20px;font-weight:750;padding:0 6px;margin-left:-6px;text-overflow:ellipsis}
+.top button{background:transparent;color:#4a5594;font-weight:600;padding:0 6px;font-size:14px}
+.money{display:block;width:100%;border:0;background:transparent;font-size:40px;font-weight:850;font-stretch:88%;font-variant-numeric:tabular-nums;height:58px;padding:0 30px 0 0;cursor:pointer;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234a5594' stroke-width='3'%3E%3Cpath d='M4 7l6 6 6-6'/%3E%3C/svg%3E") right 4px center/20px no-repeat}
+.money option{font-size:16px;color:#0d1550;background:#fff}
+.next{margin:0 0 10px;color:#4a5594;font-size:15px}
+.step{display:flex;gap:8px;margin-bottom:12px}
+.step button{background:#e6eafe}
+.step .up{flex:1;background:var(--bg);color:#fff}.step .down{padding:0 16px}
+.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.life button{position:relative;background:#fff;border:2px solid var(--bg);padding:8px 2px 7px;font-size:13px;line-height:1.2;color:var(--ink)}
+.life svg,.life b{display:block;height:28px;margin:0 auto 3px}
+.life b{font-size:20px;line-height:28px;font-weight:850}
+.life .x{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);display:none;margin:0}
+.life [aria-pressed=true]{border-color:#d8dbe9;background:#f0f1f7;color:#626a92}
+.life [aria-pressed=true] .x{display:block}
+.res[hidden]{display:none}
+.card{position:relative}
+.out{background:#c3c8e2}
+.out .top input,.out .money,.out .next,.out .life{opacity:.45}
+.bigx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.step .lost{padding:0 16px;color:#b0162b}
+.out .step,.out .top button{position:relative;z-index:1}.out .top button{color:var(--ink)}
+.out .step button{flex:1;background:#fff;color:var(--ink)}
+.names .lose{background:#c3c8e2;text-decoration:line-through}
+.card.won{background:var(--hot)}.won .next,.won .top button{color:var(--ink)}
+</style>
+<section id="cards" aria-label="Players"></section>
+<div class="low">
+<style>
+.low{display:grid;gap:24px;align-items:start}
+@media(min-width:900px){.low{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.low section{scroll-margin-top:16px;outline-offset:4px}
+.board{background:var(--deep);border-radius:14px;padding:14px 12px}
+.board h2{font-size:20px;margin:0 4px 10px;line-height:1.2}
+#ladder{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#ladder li{display:flex;gap:10px;align-items:center;min-height:32px;padding:3px 18px;background:var(--bg);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+#ladder .amt{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+#ladder .safe .amt{color:var(--hot)}
+#ladder .on{background:#fff;color:var(--ink)}#ladder .on .amt{color:var(--ink)}
+.names{flex:1;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.names span{background:var(--hot);color:var(--ink);border-radius:5px;padding:1px 7px;font-size:14px;font-weight:650;max-width:100%;overflow-wrap:anywhere}
+.note{font-size:14px;margin:10px 4px 0}.note b{color:var(--hot)}
+</style>
+<section class="board" id="ladSec" tabindex="-1"><h2>Money ladder</h2><ol id="ladder"></ol><p class="note"><b>Yellow amounts</b> are the usual safe levels.</p></section>
+<style>
+.fifty{background:var(--deep);border-radius:14px;padding:14px;}
+.fifty h2{font-size:20px;line-height:1.2;margin:0}
+.fifty p{margin:4px 0 10px}
+.abcd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.abcd button{background:#fff;color:var(--ink);font-size:22px;font-weight:850;height:52px}
+.abcd .keep{background:var(--hot)}.abcd .gone{background:var(--bg);color:#aab5ff;text-decoration:line-through}
+.res{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px}
+.res p{flex:1;margin:0;font-weight:650}.res button{background:var(--bg);color:#fff;padding:0 16px}
+</style>
+<section class="fifty" id="pickSec" tabindex="-1"><h2>50/50 picker</h2><p>Tap the correct answer. One random wrong answer stays with it.</p>
+<div class="abcd" id="abcd"><button id="fA" type="button">A</button><button id="fB" type="button">B</button><button id="fC" type="button">C</button><button id="fD" type="button">D</button></div>
+<div class="res" id="res" hidden><p id="left" role="status"></p><button id="clr" type="button">Clear</button></div></section>
+</div></div><style>
+.pop{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:12px 16px;background:rgba(10,18,90,.8);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:pointer}
+.pop.show{opacity:1;visibility:visible}
+.pop div{width:100%;max-width:400px;background:var(--deep);border-radius:16px;padding:14px 12px;transform:scale(.94);transition:transform .35s}
+.pop.show div{transform:none}
+.pop p{margin:0 4px 10px;font-size:22px;line-height:1.15;font-weight:800;text-align:center;overflow-wrap:anywhere}
+.pop p{position:relative}
+.pop p::after{content:attr(data-t);position:absolute;inset:0;color:var(--hot);text-shadow:0 0 6px #ffdf3d,0 0 16px #ffb800,0 0 32px #ff9500;animation:glow .5s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.1}to{opacity:1}}
+.pop ol{--h:clamp(18px,calc((100dvh - 150px)/16 - 4px),36px);position:relative;isolation:isolate;list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pop li{position:relative;height:var(--h);padding:0 20px;display:flex;align-items:center;font-size:clamp(13px,calc(var(--h)*.55),17px);font-weight:750}
+.pop li::before,.pop i{content:"";position:absolute;inset:0;background:var(--bg);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.pop li span{position:relative;z-index:2;transition:color .3s .15s}
+.pop .safe span{color:var(--hot)}.pop li.at span{color:var(--ink)}
+.pop i{z-index:1;bottom:auto;height:var(--h);background:#fff;color:var(--ink);font-style:normal;display:flex;align-items:center;justify-content:flex-end;padding:0 20px 0 116px;transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.pop i b{background:var(--hot);border-radius:5px;padding:0 8px;font-size:clamp(13px,calc(var(--h)*.5),16px);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pop ol{transition:opacity .3s}
+#popX,#popB{display:none}
+.lose #popX{display:grid;place-items:center;position:absolute;top:6px;right:6px;width:44px;padding:0;background:#fff;color:var(--ink);z-index:4}
+#popX svg{width:20px;height:20px}
+.lose p{padding:0 48px;min-height:32px}.lose p::after{display:none}
+.lose i{background:var(--red);transition:transform .9s cubic-bezier(.6,0,.85,.5)}.lose li.at span{color:#fff}
+.lose #popB{display:block;position:absolute;left:0;right:0;top:50%;z-index:3;padding:20px 16px;background:var(--red);color:#fff;text-align:center;font-size:clamp(48px,15vw,110px);line-height:1;font-weight:900;font-stretch:88%;overflow-wrap:anywhere;text-wrap:balance;opacity:0;transform:translateY(-50%) scale(1.5);transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.said #popB{opacity:1;transform:translateY(-50%)}.said ol{opacity:.35}
+</style>
+<div class="pop" id="pop"><div><p id="popT"></p><ol id="popL"></ol></div><button id="popX" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button><strong id="popB"></strong></div>
+<p id="say" class="vh" role="status"></p></main>
+<script>{
+const M=[0,100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000],SAFE=[5,10],KEY='millionaire-scores-v1';
+const L=[['50:50','<b>50:50</b>','Fifty-fifty'],
+['Phone a friend','<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 2.5 10 7.6 7.9 10a14 14 0 0 0 6.1 6.1l2.4-2.1 5.1 3.4c-.5 2.6-2 4.1-4.4 4.1C9.600 21.500 2.500 14.400 2.500 6.900c0-2.400 1.500-3.900 4.100-4.400z"/></svg>','Phone a friend'],
+['Ask the audience','<svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><circle cx="7" cy="8" r="3.500"/><circle cx="25" cy="8" r="3.500"/><circle cx="16" cy="6" r="4.500"/><path d="M1 21c0-5 2-8 6-8 1.500 0 2.500.4 3.300 1.100C8.700 16 8 18.300 8 21zM31 21c0-5-2-8-6-8-1.500 0-2.500.4-3.300 1.100C23.300 16 24 18.300 24 21zM9.500 22c0-6 2.500-9.500 6.500-9.500s6.500 3.500 6.500 9.500z"/></svg>','Ask the audience']];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R=n=>'R'+String(n).replace(/\B(?=(\d{3})+$)/g,',');
+let S={players:[],n:1},past=[];
+const good=d=>d&&Array.isArray(d.players);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const mark=()=>{past.push(JSON.stringify(S));if(past.length>60)past.shift()};
+const nm=p=>p.name.trim()||'No name';
+function ladder(){
+  $('ladder').innerHTML=M.map((m,i)=>{const w=S.players.filter(p=>p.lvl===i);
+    return i||w.length?`<li class="${w.length?'on ':''}${SAFE.includes(i)?'safe':''}"><span class="amt">${R(m)}</span><span class="names">${w.map(p=>`<span${p.out?' class="lose"':''}>${esc(nm(p))}</span>`).join('')}</span></li>`:''}).reverse().join('');
+  $('undo').disabled=!past.length;$('again').disabled=!S.players.length;
+}
+function draw(){
+  const f=document.activeElement?.id;
+  $('cards').innerHTML=S.players.map(p=>`<article class="card ${p.out?'out':p.lvl===15?'won':''}" data-id="${p.id}">
+<div class="top"><input id="nm${p.id}" value="${esc(p.name)}" maxlength="24" aria-label="Player name" autocomplete="off"><button id="rm${p.id}" data-do="remove" aria-label="Remove ${esc(nm(p))}">Remove</button></div>
+<select class="money" id="lv${p.id}" aria-label="Amount for ${esc(nm(p))}">${M.map((m,i)=>`<option value="${i}"${i===p.lvl?' selected':''}>${R(m)}</option>`).join('')}</select>
+<p class="next">${p.out?'Out of the game'+(p.was?', got to '+R(M[p.was]):''):p.lvl===15?'We have a millionaire!':'Next question: '+R(M[p.lvl+1])}</p>
+<div class="step">${p.out?`<button id="lo${p.id}" data-do="back">Bring back</button>`:`<button id="dn${p.id}" class="down" data-do="down"${p.lvl?'':' disabled'}>Back</button><button id="lo${p.id}" class="lost" data-do="lost">Lost</button><button id="up${p.id}" class="up" data-do="up"${p.lvl<15?'':' disabled'}>Correct answer</button>`}</div>
+<div class="life">${L.map((l,i)=>`<button id="li${p.id}-${i}" data-life="${i}" aria-pressed="${!!p.used[i]}" aria-label="${l[2]} used"${p.out?' disabled':''}>${l[1]}${i?l[0]:'Fifty-fifty'}<svg class="x" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 4 96 56M96 4 4 56" stroke="#d92338" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></button>`).join('')}</div>${p.out?'<svg class="bigx" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 5 96 95M96 5 4 95" stroke="#d92338" stroke-width="9" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>':''}</article>`).join('')||'<p class="empty">Add your first player above. They start at R0, and their first correct answer takes them to R100.</p>';
+  ladder();if(f)$(f)?.focus({preventScroll:true});
+}
+const done=t=>{save();draw();$('say').textContent=t||''};
+let clocks=[];
+const hide=()=>{clocks.forEach(clearTimeout);$('pop').classList.remove('show')};
+function ride(p,from,lost){
+  hide();const to=p.lvl,ol=$('popL'),box=$('pop');box.classList.toggle('lose',!!lost);box.classList.remove('said');$('popB').textContent=lost?nm(p)+' lost!':'';
+  $('popT').textContent=lost?(from?nm(p)+' drops to R0':nm(p)+' is out'):to===15?nm(p)+' is a millionaire!':nm(p)+' moves up to '+R(M[to])+'!';$('popT').dataset.t=$('popT').textContent;
+  ol.innerHTML=M.map((m,i)=>`<li data-l="${i}" class="${SAFE.includes(i)?'safe':''}"><span>${R(m)}</span></li>`).reverse().join('')+`<i><b>${esc(nm(p))}</b></i>`;
+  const bar=ol.querySelector('i'),at=l=>{ol.querySelectorAll('li').forEach(e=>e.classList.toggle('at',+e.dataset.l===l));
+    bar.style.transform=`translateY(${ol.querySelector(`[data-l="${l}"]`).offsetTop}px)`};
+  bar.style.transition='none';at(from);bar.offsetTop;bar.style.transition='';
+  $('pop').classList.add('show');
+  clocks=lost?[setTimeout(()=>at(to),550),setTimeout(()=>box.classList.add('said'),from?1600:600),setTimeout(hide,5200)]:[setTimeout(()=>at(to),450),setTimeout(hide,1750)];
+}
+$('pop').addEventListener('click',e=>{if(!$('pop').classList.contains('lose')||e.target===$('pop')||e.target.closest('#popX'))hide()});
+addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+const go=i=>{$(i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});$(i).focus({preventScroll:true})};
+$('goLad').addEventListener('click',()=>go('ladSec'));
+$('goPick').addEventListener('click',()=>go('pickSec'));
+const who=e=>S.players.find(p=>p.id===+e.target.closest('.card')?.dataset.id);
+$('add').addEventListener('submit',e=>{e.preventDefault();mark();const id=S.n++,name=$('who').value.trim()||'Player '+(S.players.length+1);
+  S.players.push({id,name,lvl:0,used:[false,false,false]});$('who').value='';done(name+' added')});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('button'),p=who(e);if(!b||!p)return;mark();const was=p.lvl;
+  if(b.dataset.life){const i=+b.dataset.life;p.used[i]=!p.used[i]}
+  else if(b.dataset.do==='up')p.lvl=Math.min(15,p.lvl+1);
+  else if(b.dataset.do==='down')p.lvl=Math.max(0,p.lvl-1);
+  else if(b.dataset.do==='lost'){p.out=true;p.was=p.lvl;p.lvl=0}
+  else if(b.dataset.do==='back'){p.out=false;p.lvl=p.was??p.lvl;p.was=null}
+  else S.players=S.players.filter(q=>q!==p);
+  done(b.dataset.do==='remove'?nm(p)+' removed. Undo brings them back.':nm(p)+(b.dataset.do==='lost'?' lost':' is on '+R(M[p.lvl])));if(b.dataset.do==='up')ride(p,was);if(b.dataset.do==='lost')ride(p,was,true)});
+$('cards').addEventListener('change',e=>{const p=who(e);if(p&&e.target.matches('.money')){mark();p.lvl=+e.target.value;done(nm(p)+' is on '+R(M[p.lvl]))}});
+$('cards').addEventListener('focusin',e=>{if(e.target.matches('.top input'))e.target.dataset.fresh=1});
+$('cards').addEventListener('input',e=>{const p=who(e);if(!p||!e.target.matches('.top input'))return;
+  if(e.target.dataset.fresh){mark();delete e.target.dataset.fresh}p.name=e.target.value;save();ladder()});
+$('undo').addEventListener('click',()=>{if(past.length){S=JSON.parse(past.pop());done('Undone')}});
+$('again').addEventListener('click',()=>{mark();S.players.forEach(p=>{p.lvl=0;p.out=false;p.was=null;p.used=[false,false,false]});done('New game. Everyone is back at R0.')});
+const AB=['A','B','C','D'],show=k=>{AB.forEach(l=>$('f'+l).className=k?(k.includes(l)?'keep':'gone'):'');$('res').hidden=!k;
+  $('left').textContent=k?k.join(' and ')+' stay. Take away '+AB.filter(l=>!k.includes(l)).join(' and ')+'.':''};
+$('abcd').addEventListener('click',e=>{const c=e.target.closest('button')?.textContent;if(!c)return;
+  const w=AB.filter(l=>l!==c);show([c,w[Math.floor(Math.random()*3)]].sort())});
+$('clr').addEventListener('click',()=>show());
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,past,typed:$('who').value}));
+const start=d=>{let s=d?.S;if(good(s)){past=d.past||[];$('who').value=d.typed||''}else try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(good(s))S=s;draw()};
+draw();hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
