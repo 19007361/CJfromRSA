@@ -93,6 +93,13 @@ export const site = {
       background: '#ffd23f',
       href: '/games/music-trivia',
     },
+    {
+      title: 'Trivia Bets',
+      image: '/games/trivia-bets.jpg',
+      background: '#17181c',
+      dark: true,
+      href: '/games/trivia-bets',
+    },
   ],
 
   contact: {
