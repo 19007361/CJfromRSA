@@ -65,6 +65,19 @@ export const site = {
     },
   ],
 
+  games: [
+    {
+      title: 'Smart Ass board game',
+      image: '/games/smart-ass.jpg',
+      href: '/games/smart-ass',
+    },
+    {
+      title: 'Millionaire score helper',
+      image: '/games/millionaire.jpg',
+      href: '/games/millionaire',
+    },
+  ],
+
   // PLACEHOLDER
   story: {
     lead: 'A placeholder line that sums up the story in one or two sentences.',
