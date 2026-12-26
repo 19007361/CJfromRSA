@@ -1,4 +1,4 @@
-const TILES = 3;
+const TILES = 2;
 
 export default function Games({ games = [] }) {
   // Fill the row with dashed placeholders until there are enough games.
