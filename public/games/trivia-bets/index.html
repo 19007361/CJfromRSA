@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trivia Bets</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #17181C; overscroll-behavior: none; }
+  /* On a computer the game keeps the shape of a phone. */
+  body { position: relative; max-width: 560px; margin: 0 auto; }
+  #status { position: fixed; left: 0; right: 0; bottom: 10px; z-index: 5; padding: 0 16px; text-align: center; color: #A9ADB8; font: 13px/1.4 Roboto, system-ui, sans-serif; pointer-events: none; }
+  .playing #status { display: none; }
+  *:focus { outline: none; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #A9ADB8; font: 16px/1.5 Roboto, system-ui, sans-serif; }
+</style>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.png">
+</head>
+<body>
+<div id="status" role="status"></div>
+<div id="loading">Loading…</div>
+<script src="page.js"></script>
+<script>window.RELAY = "https://triviabets-relay.cjfromrsa.workers.dev";</script>
+<script src="live.js"></script>
+<script src="room.js"></script>
+<script>
+  // Each open tab is its own player, and keeps its name and place when it is reloaded.
+  const claim = async n => {
+    for (; n < 20; n++) {
+      const mine = await new Promise((yes, no) => navigator.locks.request('trivia-bets-' + n, { ifAvailable: true }, lock => { yes(!!lock); return lock && new Promise(() => {}); }).catch(no));
+      if (mine) return 'player' + n;
+    }
+  };
+  const start = key => {
+    window.playerKey = key || 'player' + Math.floor(1000 + Math.random() * 9000);
+    window.defaultName = '';
+    const s = document.createElement('script');
+    s.src = 'triviabets.js';
+    s.onerror = () => stuck();
+    document.body.append(s);
+  };
+  const stuck = () => { const el = document.getElementById('loading'); if (el) el.textContent = "This browser can't run the game. On an iPhone it needs iOS 18.2 or later; on other devices, an up-to-date Chrome, Edge or Firefox."; };
+  addEventListener('unhandledrejection', e => { if (/wasm|WebAssembly|compile/i.test(String(e.reason))) stuck(); });
+  (async () => claim(1))().then(start, () => start());
+</script>
+</body>
+</html>

@@ -1,0 +1,1356 @@
+// One block per topic: "# Name", then exactly six lines, one per category:  CODE | question | answer
+// A medium question for the same topic and category follows on a "G+" line; it replaces the easy one unless easy mode is on.
+// Multiple choice: a fourth part lists the wrong options, separated by ";". An answer that is only a number gets a number keyboard.
+// G Geography, E Entertainment, H History, A Arts & Literature, S Science & Nature, L Sports & Leisure
+// The name must say plainly what all six questions are about: "Heavy Metal Music", not "Heavy Metal" with a question on lead.
+
+# Seinfeld
+G | Which New York City borough do Jerry and his friends live in? | Manhattan
+G+ | What is the name of the Florida retirement community where Jerry's parents live? | Del Boca Vista
+E | What is the name of Jerry's mail-carrier neighbour and nemesis? | Newman
+H | In which year did the final episode air? | 1998
+A | Kramer writes a coffee table book. What is it about? | Coffee tables
+S | George pretends to have which scientific job while walking on a beach with a woman he wants to impress? | Marine biologist
+L | Which baseball team does George work for? | The New York Yankees
+L+ | What is George's job title with the New York Yankees? | Assistant to the traveling secretary | Assistant to the general manager; Head of scouting; Assistant groundskeeper
+
+# Outer Space
+G | The Baikonur Cosmodrome launch site is in which country? | Kazakhstan
+E | Which 1979 film had the tagline "In space no one can hear you scream"? | Alien
+H | Who became the first human in space in 1961? | Yuri Gagarin
+H+ | The last crewed Moon landing, in 1972, was Apollo number what? | 17
+A | Who wrote The Hitchhiker's Guide to the Galaxy? | Douglas Adams
+A+ | Which Ray Bradbury book is a collection of stories about people settling Mars? | The Martian Chronicles
+S | Which planet in our solar system has the hottest surface? | Venus
+L | Astronaut Alan Shepard played which sport on the Moon in 1971? | Golf
+
+# 70s Rock
+G | Black Sabbath came from which English city? | Birmingham
+E | Which band released "Stairway to Heaven" in 1971? | Led Zeppelin
+E+ | Which band's 1977 album Rumours was recorded while two couples in the band were breaking up? | Fleetwood Mac
+H | What kind of accident killed members of Lynyrd Skynyrd in 1977? | A plane crash
+A | Which Pink Floyd album cover shows light passing through a prism? | The Dark Side of the Moon
+S | Which guitarist from Queen later earned a PhD in astrophysics? | Brian May
+L | Which stomp-stomp-clap Queen song from 1977 became a stadium anthem? | We Will Rock You
+L+ | Deep Purple's "Smoke on the Water" is about a fire at a casino in which Swiss town? | Montreux
+
+# 80s Pop Stars
+G | The band a-ha came from which country? | Norway
+E | Who sang "Girls Just Want to Have Fun" in 1983? | Cyndi Lauper
+E+ | Who sang the 1981 hit "Don't You Want Me"? | The Human League
+H | Which 1985 charity concert took place in London and Philadelphia on the same day? | Live Aid
+H+ | Which singer played Live Aid in London, then flew on Concorde to play in Philadelphia the same day? | Phil Collins
+A | Which 80s pop star published a 1992 photo book called "Sex"? | Madonna
+S | Which 1986 Bananarama hit shares its name with the second planet from the Sun? | Venus
+L | Which 1981 Olivia Newton-John hit has a video set in a gym? | Physical
+
+# Computers
+G | Silicon Valley is in which US state? | California
+G+ | Microsoft's headquarters are in which Washington city? | Redmond
+E | In which 1983 film does a teenage hacker almost start World War III? | WarGames
+H | Which Bletchley Park codebreaker gave his name to a test of machine intelligence? | Alan Turing
+A | Who wrote the 1984 cyberpunk novel Neuromancer? | William Gibson
+S | How many bits are in a byte? | Eight
+S+ | How many bytes are in a kibibyte, the binary kilobyte? | 1024
+L | Which IBM computer beat chess champion Garry Kasparov in 1997? | Deep Blue
+
+# Dinosaurs
+G | Liaoning province, famous for feathered dinosaur fossils, is in which country? | China
+E | Who directed the 1993 film Jurassic Park? | Steven Spielberg
+E+ | Jurassic Park's "velociraptors" are really the size of which other dinosaur? | Deinonychus | Troodon; Compsognathus; Spinosaurus
+H | Which came first: the Jurassic, the Triassic or the Cretaceous? | The Triassic
+A | Who wrote the novel Jurassic Park? | Michael Crichton
+S | The "tri" in Triceratops refers to three of what? | Horns
+S+ | Which lived closer in time to humans? | Tyrannosaurus rex | Stegosaurus
+L | Which NBA team is named after a dinosaur? | The Toronto Raptors
+
+# Pizza
+G | Which Italian city is the home of the margherita pizza? | Naples
+E | Which pizza-loving cartoon heroes live in the sewers? | The Teenage Mutant Ninja Turtles
+E+ | Which Teenage Mutant Ninja Turtle wears orange? | Michelangelo
+H | The margherita is said to be named after a queen of which country? | Italy
+H+ | In which year is Raffaele Esposito said to have made the first margherita for the queen? | 1889
+A | In which Elizabeth Gilbert memoir does the author fall in love with the pizza in Naples? | Eat, Pray, Love
+S | Which gas, made by yeast, makes pizza dough rise? | Carbon dioxide
+L | Which star NFL quarterback bought 21 Papa John's pizza restaurants in 2012? | Peyton Manning
+
+# James Bond
+G | Most of the first Bond film, Dr. No, is set in which Caribbean country? | Jamaica
+E | Who was the first actor to play Bond in the film series? | Sean Connery
+E+ | Which actor played Bond only once, in On Her Majesty's Secret Service? | George Lazenby
+H | In which year was the first Bond film released? | 1962
+A | Who wrote the original James Bond novels? | Ian Fleming
+A+ | Ian Fleming also wrote which children's book? | Chitty-Chitty-Bang-Bang | The Borrowers; Mary Poppins; The Railway Children
+S | What is the chemical symbol for Goldfinger's favourite metal? | Au
+L | Which card game does Bond play at the big table in the 2006 film Casino Royale? | Texas hold 'em poker
+
+# The Beatles
+G | Which city did The Beatles come from? | Liverpool
+G+ | Before they were famous, The Beatles played long residencies in which German city? | Hamburg
+E | Who played the drums on most Beatles records? | Ringo Starr
+E+ | Who was The Beatles' drummer before Ringo Starr? | Pete Best
+H | In which year did they first appear on The Ed Sullivan Show? | 1964
+A | Which British pop artist co-created the Sgt. Pepper's album cover? | Peter Blake
+S | A famous fossil found in Ethiopia in 1974 was named after which Beatles song? | Lucy in the Sky with Diamonds
+L | Which New York baseball stadium did they famously play in August 1965? | Shea Stadium
+
+# Harry Potter
+G | Platform 9 3/4 is at which London station? | King's Cross
+E | Who played Hermione in the films? | Emma Watson
+E+ | Which actor played Dumbledore in the first two films? | Richard Harris
+H | In which year was the first book published in the UK? | 1997
+A | Which 2016 stage play continues the story with Harry as a grown-up? | Harry Potter and the Cursed Child
+S | The basilisk shares its name with a real kind of which reptile? | A lizard
+L | How many players are on a Quidditch team? | Seven
+L+ | How many points is catching the Golden Snitch worth? | 150
+
+# The Simpsons
+G | What is the name of the town the Simpsons live in? | Springfield
+G+ | In which US state is Springfield, according to the show? | It's never revealed | Illinois; Oregon; Missouri
+E | Who created The Simpsons? | Matt Groening
+E+ | Who voices Bart Simpson? | Nancy Cartwright
+H | In which decade did the family first appear on TV? | The 1980s
+A | Which Edgar Allan Poe poem is retold in the very first Treehouse of Horror episode? | The Raven
+S | What kind of power plant does Homer work at? | Nuclear
+L | What is the name of Homer's bowling team? | The Pin Pals
+
+# Star Wars
+G | The Tatooine scenes in the first film were shot in which African country? | Tunisia
+E | Who composed the main theme? | John Williams
+E+ | Which actor voiced Darth Vader in the original films? | James Earl Jones
+H | In which year was the first film released? | 1977
+H+ | Which Star Wars film was the first released after Disney bought Lucasfilm? | The Force Awakens
+A | Complete the opening line: "A long time ago in a galaxy..." | Far, far away
+S | Han Solo brags about parsecs. What does a parsec measure: time, speed or distance? | Distance
+L | Chewbacca plays a hologram game on the Millennium Falcon. Which classic board game is it most like? | Chess
+
+# Cats, Big and Small
+G | Siamese cats originally came from which country? | Thailand
+E | The song "Memory" comes from which musical? | Cats
+E+ | In Breakfast at Tiffany's, what is the name of Holly Golightly's cat? | Cat
+H | Which ancient civilisation worshipped the cat goddess Bastet? | The Egyptians
+A | Which grinning cat does Alice meet in Wonderland? | The Cheshire Cat
+S | What is a group of lions called? | A pride
+S+ | Which big cat cannot fully pull back its claws? | The cheetah | The lion; The leopard; The jaguar
+L | Which big cat gives Detroit's NFL team its name? | The lion
+
+# Dogs
+G | The chihuahua is named after a state in which country? | Mexico
+E | What is the name of Wallace's clever dog? | Gromit
+E+ | What breed of dog is Scooby-Doo? | Great Dane
+H | What was the name of the first dog to orbit the Earth? | Laika
+A | Buck the dog is the hero of which Jack London novel? | The Call of the Wild
+S | Dogs, wolves and coyotes all belong to which genus? | Canis
+S+ | How many teeth does an adult dog normally have? | 42
+L | Which famous Alaskan sled dog race finishes in Nome? | The Iditarod
+
+# Chocolate
+G | Toblerone was created in which country? | Switzerland
+E | Who played Willy Wonka in the 1971 film? | Gene Wilder
+E+ | In the 1971 Willy Wonka film, which spoilt girl demands a golden goose? | Veruca Salt
+H | Which empire, ruled by Moctezuma, used cacao beans as money? | The Aztec Empire
+A | Who wrote Charlie and the Chocolate Factory? | Roald Dahl
+S | Which stimulant in chocolate is poisonous to dogs? | Theobromine
+L | Which holiday is famous for chocolate egg hunts? | Easter
+L+ | Which chocolate bar was named after the Mars family's favourite horse? | Snickers
+
+# Coffee
+G | Which country produces the most coffee? | Brazil
+E | What is the name of the coffee shop in Friends? | Central Perk
+H | Legend says a goatherd named Kaldi discovered coffee in which country? | Ethiopia
+A | Starbucks is named after a character in which novel? | Moby-Dick
+S | What is the main stimulant in coffee? | Caffeine
+S+ | A coffee "bean" is really the seed of what? | A fruit (the coffee cherry)
+L | Which foamy espresso drink shares its name with an order of friars? | Cappuccino
+L+ | Which country drinks the most coffee per person? | Finland | Brazil; Italy; The United States
+
+# Pirates of the Sea
+G | Port Royal, once a famous pirate haven, is in which modern country? | Jamaica
+E | Who plays Captain Jack Sparrow? | Johnny Depp
+E+ | What is the name of Captain Jack Sparrow's ship? | The Black Pearl
+H | Which feared pirate's real name was Edward Teach? | Blackbeard
+A | Long John Silver is a character in which novel? | Treasure Island
+A+ | In Peter Pan, Captain Hook fears the crocodile that swallowed his hand and what else? | A clock
+S | Pirates on long voyages got scurvy because they lacked which vitamin? | Vitamin C
+L | Which NFL team has a pirate ship in its stadium that fires cannons when they score? | The Tampa Bay Buccaneers
+
+# Ancient Egypt
+G | Ancient Egypt grew up along which river? | The Nile
+G+ | Which lake was created by building the Aswan High Dam? | Lake Nasser
+E | Which 1999 adventure film stars Brendan Fraser battling Imhotep? | The Mummy
+H | Who discovered Tutankhamun's tomb in 1922? | Howard Carter
+H+ | Did Cleopatra live closer in time to the Moon landing or to the building of the Great Pyramid? | The Moon landing | The building of the Great Pyramid
+A | Which Shakespeare play is about an Egyptian queen and her Roman lover? | Antony and Cleopatra
+S | Which reed-like plant did the Egyptians use to make writing sheets? | Papyrus
+L | Senet, found in many tombs, was what kind of pastime? | A board game
+
+# Ancient Rome
+G | Which river runs through Rome? | The Tiber
+E | Who played Maximus in the film Gladiator? | Russell Crowe
+E+ | Which comic-book Gauls keep beating up Roman soldiers? | Asterix and Obelix
+H | Who was the first Roman emperor? | Augustus
+A | Who wrote the Aeneid? | Virgil
+S | Which volcano buried the Roman town of Pompeii? | Mount Vesuvius
+L | In which huge Roman arena did gladiators fight for the crowds? | The Colosseum
+L+ | Where in Rome were the great chariot races held? | The Circus Maximus | The Colosseum; The Forum; The Pantheon
+
+# World War II
+G | The D-Day landings took place in which region of France? | Normandy
+E | Which 1998 Steven Spielberg film is famous for its Omaha Beach scene? | Saving Private Ryan
+E+ | Which 2017 Christopher Nolan film is about the evacuation of soldiers from a French beach? | Dunkirk
+H | In which year did the war end? | 1945
+H+ | Into how many beaches was the D-Day landing area divided? | 5
+A | Whose diary was written in a secret annex in Amsterdam? | Anne Frank
+S | What was the code name of the American project to build the atomic bomb? | The Manhattan Project
+L | Which city hosted the first Summer Olympics after the war, in 1948? | London
+
+# The Olympics
+G | Which city hosted the 2016 Summer Games? | Rio de Janeiro
+G+ | London and which other city have each hosted the Summer Games three times? | Paris
+E | Which 1981 film about Olympic runners has a famous theme by Vangelis? | Chariots of Fire
+H | Which city hosted the first modern Games in 1896? | Athens
+A | From 1912 to 1948 there were Olympic medals for architecture, music, painting, sculpture and which other art? | Literature
+S | Olympic gold medals are made mostly of which metal? | Silver
+L | How many rings are on the Olympic flag? | Five
+L+ | Which of these was once an Olympic sport? | Tug of war | Darts; Snooker; Chess
+
+# Football World Cup
+G | Which country hosted the 2010 World Cup? | South Africa
+E | Who sang the 2010 song "Waka Waka"? | Shakira
+E+ | The mascot of the 2014 World Cup was an armadillo with what name? | Fuleco
+H | Which country won the first World Cup in 1930? | Uruguay
+A | The World Cup trophy is a sculpture of two human figures holding up what? | The Earth
+S | Paul, who "predicted" results in 2010, was what kind of animal? | An octopus
+L | Which country has won the most men's World Cups? | Brazil
+L+ | How many teams play at the 2026 World Cup? | 48
+
+# Basketball
+G | The Lakers got their name in which US state, the Land of 10,000 Lakes? | Minnesota
+E | Which cartoon rabbit stars alongside Michael Jordan in Space Jam? | Bugs Bunny
+E+ | In Space Jam: A New Legacy (2021), which NBA star takes over from Michael Jordan? | LeBron James
+H | Who invented basketball in 1891? | James Naismith
+A | Kobe Bryant's Oscar-winning short film Dear Basketball is based on what kind of writing by him? | A poem (also described as a letter)
+S | Does a basketball bounce higher when the air inside it is warm or cold? | Warm
+L | How many feet above the floor is the rim? | Ten
+L+ | How many seconds is the NBA shot clock? | 24
+
+# Tennis
+G | Which city hosts the French Open? | Paris
+G+ | The Australian Open is played in which city? | Melbourne
+E | In which 2021 film does Will Smith play the father of Venus and Serena? | King Richard
+H | Who beat Bobby Riggs in 1973's "Battle of the Sexes"? | Billie Jean King
+A | In which Shakespeare play is an English king insulted with a gift of tennis balls? | Henry V
+S | Which slow, reddish court surface is made from crushed brick? | Clay
+L | In tennis scoring, what is zero called? | Love
+L+ | What is the slang term for winning a set 6-0? | A bagel
+
+# Rugby
+G | Which country's team is called the All Blacks? | New Zealand
+G+ | Which country's national rugby team is called the Pumas? | Argentina
+E | Who played Nelson Mandela in the film Invictus? | Morgan Freeman
+H | Which country hosted and won the 1995 World Cup? | South Africa
+A | Which Thomas Hughes novel is set at Rugby School? | Tom Brown's School Days
+S | The springbok is what type of animal? | An antelope
+L | How many points is a try worth in rugby union? | Five
+L+ | How many players does one team have on the field in rugby union? | 15
+
+# Cricket (the Sport)
+G | Lord's cricket ground is in which city? | London
+G+ | The Eden Gardens stadium is in which Indian city? | Kolkata
+E | Which 2001 Bollywood film is about a village playing cricket against British officers? | Lagaan
+H | England play which country for the Ashes? | Australia
+A | The creator of Sherlock Holmes also played first-class cricket. Who was he? | Arthur Conan Doyle
+S | Cricket bats are traditionally made from the wood of which tree? | Willow
+L | How many legal balls are in an over? | Six
+L+ | What is a batter's score of zero called? | A duck
+
+# Board Games
+G | The streets in the original American Monopoly come from which city? | Atlantic City
+E | Which 1985 comedy film is based on Cluedo? | Clue
+E+ | In Cluedo, who is the murder victim? | Dr Black (Mr. Boddy in the US)
+H | The game of Go began in which country? | China
+A | In Through the Looking-Glass, Alice travels across a giant board for which game? | Chess
+S | In the board game Pandemic, players work together to find cures for four what? | Diseases
+L | How many squares are on a chessboard? | 64
+L+ | How many tiles are in a standard English Scrabble set? | 100
+
+# Video Games
+G | Nintendo has its headquarters in which Japanese city? | Kyoto
+E | What is the name of Mario's brother? | Luigi
+E+ | In The Legend of Zelda games, what is the name of the hero you play? | Link
+H | Which 1972 Atari game was a simple version of table tennis? | Pong
+A | The Witcher games are based on books by an author from which country? | Poland
+S | Sonic is what kind of animal? | A hedgehog
+S+ | In a gaming PC, what does RAM stand for? | Random access memory
+L | Which 2006 Nintendo game had families bowling and playing tennis in the living room by swinging the controller? | Wii Sports
+
+# Disney Movies
+G | The Princess and the Frog is set in which US city? | New Orleans
+E | "Hakuna Matata" comes from which film? | The Lion King
+E+ | Who voiced the Genie in the 1992 Aladdin? | Robin Williams
+H | What was Disney's first full-length animated film, from 1937? | Snow White and the Seven Dwarfs
+A | Who wrote the original story of The Little Mermaid? | Hans Christian Andersen
+S | In Finding Nemo, what kind of fish is Nemo? | A clownfish
+S+ | In Finding Nemo, what kind of fish is Dory? | A blue tang
+L | In Alice in Wonderland, which birds are used as croquet mallets? | Flamingos
+
+# Superheroes
+G | Black Panther is king of which fictional African country? | Wakanda
+E | Who played Iron Man in the Marvel films? | Robert Downey Jr.
+E+ | What is the name of Thor's hammer? | Mjolnir
+H | In which decade did Superman first appear in comics? | The 1930s
+A | Who wrote the graphic novel Watchmen? | Alan Moore
+S | What kind of creature gave Spider-Man his powers with a bite? | A radioactive spider
+S+ | Wolverine's skeleton is coated with which fictional metal? | Adamantium
+L | Before he became Robin, what was Dick Grayson's job in the circus? | Acrobat (trapeze artist)
+
+# Shakespeare
+G | Hamlet is the prince of which country? | Denmark
+G+ | Othello is set partly in Venice and partly on which island? | Cyprus
+E | West Side Story is based on which play? | Romeo and Juliet
+E+ | Which 1999 teen film is based on The Taming of the Shrew? | 10 Things I Hate About You
+H | Which queen ruled England until 1603, for the first part of his career? | Elizabeth I
+A | Shylock appears in which play? | The Merchant of Venice
+S | Which planet has moons named after Shakespeare characters? | Uranus
+L | In As You Like It, Orlando wins a match in which sport? | Wrestling
+
+# Famous Paintings
+G | The Mona Lisa hangs in a museum in which city? | Paris
+G+ | Van Gogh's The Starry Night hangs in a museum in which city? | New York
+E | Which Don McLean song is about Van Gogh? | Vincent
+H | Picasso's Guernica was a response to which war? | The Spanish Civil War
+A | Who painted The Scream? | Edvard Munch
+A+ | Who painted Girl with a Pearl Earring? | Johannes Vermeer
+S | The white paint used by the Old Masters contained which poisonous metal? | Lead
+L | In the famous kitschy paintings, dogs sit around a table playing what? | Poker
+
+# Money and Currency
+G | The yen is the currency of which country? | Japan
+G+ | The South African rand is named after what? | The Witwatersrand | A Dutch coin; Its designer; A river
+E | Which group sang "Money, Money, Money"? | ABBA
+E+ | In which 1987 film does Gordon Gekko say "Greed is good"? | Wall Street
+H | In which year did euro notes and coins go into use? | 2002
+A | Which Dickens miser says "Bah! Humbug!"? | Ebenezer Scrooge
+S | From 1982 until everyday production stopped in 2025, US pennies were made mostly of which metal? | Zinc
+L | In classic Monopoly, how much do you collect for passing Go? | 200
+
+# Weather
+G | The Atacama Desert, one of the driest places on Earth, is mostly in which country? | Chile
+E | Which 1996 film follows storm chasers in Oklahoma? | Twister
+E+ | In The Wizard of Oz, what carries Dorothy's house away to Oz? | A tornado
+H | Which city suffered the Great Smog of 1952? | London
+A | Which Shakespeare play opens with a shipwreck in a storm? | The Tempest
+S | Which instrument measures air pressure? | A barometer
+S+ | What is a line on a weather map joining places with the same air pressure called? | An isobar
+L | What was added to Wimbledon's Centre Court in 2009 to beat the rain? | A retractable roof
+
+# Volcanoes
+G | Mauna Loa is in which US state? | Hawaii
+E | In which 1997 film does Pierce Brosnan play a volcano expert? | Dante's Peak
+E+ | The Mount Doom scenes in The Lord of the Rings films were shot on which real volcano? | Mount Ngauruhoe | Mount Fuji; Mount Etna; Mount St. Helens
+H | Krakatoa, which erupted in 1883, is in which modern country? | Indonesia
+A | In which Jules Verne novel do explorers enter the Earth through a volcano? | Journey to the Centre of the Earth
+S | What is molten rock called while it is still underground? | Magma
+S+ | What is the horseshoe of volcanoes and earthquakes around the Pacific Ocean called? | The Ring of Fire
+L | Which dormant volcano in Tanzania is a bucket-list climb? | Mount Kilimanjaro
+
+# Oceans and Sea Life
+G | The Great Barrier Reef lies off which country? | Australia
+E | What kind of fruit does SpongeBob live in? | A pineapple
+E+ | What is the name of SpongeBob's pet snail? | Gary
+H | In which year did the Titanic sink? | 1912
+H+ | Which ship rescued the Titanic's survivors? | The Carpathia
+A | What is the name of Captain Nemo's submarine? | The Nautilus
+S | How many hearts does an octopus have? | Three
+L | What does the U in "scuba" stand for? | Underwater
+
+# Birds
+G | The kiwi is native to which country? | New Zealand
+E | Who directed the 1963 thriller The Birds? | Alfred Hitchcock
+E+ | What kind of bird is Zazu in The Lion King? | A hornbill
+H | Which flightless bird from Mauritius died out in the 1600s? | The dodo
+A | Which bird says "Nevermore" in Edgar Allan Poe's poem? | The raven
+S | What is the largest living bird? | The ostrich
+S+ | Which is the only bird that can fly backwards? | The hummingbird | The swift; The kingfisher; The kestrel
+L | Which birds are raced over long distances back to their home lofts? | Pigeons
+
+# Insects
+G | Millions of monarch butterflies fly from Canada and the US to spend winter in which country? | Mexico
+E | Flik, the hero of A Bug's Life, is what kind of insect? | An ant
+H | Along with yellow fever, which mosquito-borne disease plagued the builders of the Panama Canal? | Malaria
+A | In which Kafka story does a man wake up as a giant insect? | The Metamorphosis
+S | How many legs does an insect have? | Six
+S+ | Which of these is NOT an insect? | A tick | A flea; A louse; A silverfish
+L | Complete Muhammad Ali's motto: "Float like a butterfly, sting like a..." | Bee
+L+ | Which English football club is nicknamed the Hornets? | Watford
+
+# The Human Body
+G | The Achilles tendon is named after a hero from which country's myths? | Greece
+E | In which 1966 film is a submarine crew shrunk and injected into a scientist's body? | Fantastic Voyage
+H | In which city did Christiaan Barnard perform the first human heart transplant? | Cape Town
+A | What is Leonardo da Vinci's drawing of a man in a circle and a square called? | Vitruvian Man
+S | What is the longest bone in the body? | The femur (thigh bone)
+S+ | How many bones are in the adult human body? | 206
+L | Which upper-arm muscle do people show off when they flex? | The biceps
+L+ | Marathon runners "hit the wall" when the body runs out of which stored fuel? | Glycogen
+
+# Inventions
+G | Paper was invented in which country? | China
+E | Which car does Doc Brown turn into a time machine? | A DeLorean
+E+ | In Back to the Future, how many miles per hour must the DeLorean reach to travel in time? | 88
+H | Who was granted the first US patent for the telephone in 1876? | Alexander Graham Bell
+A | Who brought movable-type printing to Europe in the 1400s? | Johannes Gutenberg
+S | Which Swedish chemist invented dynamite? | Alfred Nobel
+L | Which toy brick was patented by a Danish company in 1958? | Lego
+L+ | The name Lego comes from the Danish words "leg godt", meaning what? | Play well
+
+# Trains
+G | The Trans-Siberian Railway ends at which Pacific port? | Vladivostok
+E | What colour is Thomas the Tank Engine? | Blue
+E+ | Which number is painted on Thomas the Tank Engine? | 1
+H | Which family of engineers built the locomotive Rocket in 1829? | The Stephensons
+A | Who wrote Murder on the Orient Express? | Agatha Christie
+S | What do maglev trains use to float above the track? | Magnets
+S+ | What is the distance between the two rails of a track called? | The gauge
+L | In which board game do you claim railway routes with coloured train cards? | Ticket to Ride
+
+# Cars and Driving
+G | Ferrari comes from which country? | Italy
+G+ | The car maker Skoda comes from which country? | The Czech Republic
+E | What is the name of the Volkswagen Beetle with a mind of its own? | Herbie
+H | Which Ford model was built on the famous moving assembly line in 1913? | The Model T
+A | Which spy novelist wrote Chitty-Chitty-Bang-Bang? | Ian Fleming
+A+ | In which Stephen King novel is a 1958 Plymouth Fury possessed? | Christine
+S | What does a hydrogen fuel-cell car mainly release from its tailpipe? | Water (vapour)
+L | Which French town hosts a famous 24-hour car race? | Le Mans
+
+# Aviation
+G | The airline KLM comes from which country? | The Netherlands
+E | Who plays Maverick in Top Gun? | Tom Cruise
+E+ | What is the call sign of Maverick's best friend in Top Gun? | Goose
+H | Which brothers made the first powered aeroplane flight in 1903? | The Wright brothers
+A | Which children's classic was written by the pilot Antoine de Saint-Exupery? | The Little Prince
+S | What colour is an aircraft's "black box"? | Orange
+L | In which sport do people jump out of planes for fun? | Skydiving
+L+ | Which airline has a kangaroo on its planes' tails? | Qantas
+
+# Mountains
+G | Mount Everest sits on the border between Nepal and which country? | China (Tibet)
+E | The Sound of Music is set near the mountains of which country? | Austria
+E+ | Which 1993 Sylvester Stallone film is about a mountain rescue gone wrong? | Cliffhanger
+H | Name either of the two men who first reached the top of Everest in 1953. | Edmund Hillary or Tenzing Norgay
+H+ | Asked why he wanted to climb Everest, George Mallory famously said what? | Because it's there
+A | The dragon Smaug lives under the Lonely Mountain in which book? | The Hobbit
+S | The Himalayas formed when India collided with which tectonic plate? | The Eurasian plate
+S+ | Measured from its base to its peak, which is the tallest mountain on Earth? | Mauna Kea | Mount Everest; K2; Kilimanjaro
+L | What pattern is on the Tour de France's King of the Mountains jersey? | Polka dots
+
+# Islands
+G | What is the largest island in the world? | Greenland
+G+ | Which country does Greenland belong to? | Denmark
+E | In which TV series do survivors of Oceanic Flight 815 land on a strange island? | Lost
+H | On which island did Napoleon die? | Saint Helena
+A | Who wrote Lord of the Flies? | William Golding
+A+ | Who wrote Robinson Crusoe? | Daniel Defoe
+S | Which islands are famous for their giant tortoises and Darwin's finches? | The Galapagos Islands
+L | What kind of vehicles race in the Isle of Man TT? | Motorcycles
+
+# Deserts
+G | The Gobi Desert covers parts of China and which other country? | Mongolia
+E | In which 1962 epic does Peter O'Toole cross the desert? | Lawrence of Arabia
+E+ | Which cartoon coyote endlessly chases the Road Runner through the desert? | Wile E. Coyote
+H | Which 1942 battle in Egypt turned the tide against Rommel? | El Alamein
+A | What is the name of the desert planet in the novel Dune? | Arrakis
+S | What does a camel store in its hump? | Fat
+S+ | Which is the largest desert in the world? | Antarctica | The Sahara; The Arabian Desert; The Gobi
+L | Which off-road rally originally ran from Paris to Senegal? | The Dakar Rally
+
+# South Africa
+G | Which country is completely surrounded by South Africa? | Lesotho
+E | Which South African-born actress won an Oscar for Monster? | Charlize Theron
+H | In which year did Nelson Mandela become president? | 1994
+H+ | Which British prime minister gave the "Wind of Change" speech in Cape Town in 1960? | Harold Macmillan
+A | Who wrote Cry, the Beloved Country? | Alan Paton
+S | What is the national flower? | The king protea
+S+ | What is South Africa's national bird? | The blue crane
+L | What is the nickname of the men's football team? | Bafana Bafana
+
+# Japan
+G | What is Japan's highest mountain? | Mount Fuji
+G+ | Which of Japan's four main islands is the largest? | Honshu
+E | Which animation studio made Spirited Away? | Studio Ghibli
+H | Which was the first city hit by an atomic bomb? | Hiroshima
+H+ | What was the name of the plane that dropped the atomic bomb on Hiroshima? | Enola Gay
+A | How many syllables does a traditional English-style haiku have? | 17
+S | Fugu, a risky delicacy, is what kind of poisonous fish? | A pufferfish
+L | In which Japanese sport do huge wrestlers push each other out of a ring? | Sumo
+
+# France
+G | Which river runs through Paris? | The Seine
+G+ | Counting its overseas territories, which country has the most time zones? | France | Russia; The United States; China
+E | Which bumbling French inspector is the hero of the Pink Panther films? | Inspector Clouseau
+H | Which prison was stormed on 14 July 1789? | The Bastille
+A | Who wrote Les Miserables? | Victor Hugo
+S | Which French scientist gave his name to the heat treatment of milk? | Louis Pasteur
+L | What colour jersey does the leader of the Tour de France wear? | Yellow
+L+ | What colour jersey does the best young rider in the Tour de France wear? | White
+
+# Australia
+G | What is the capital of Australia? | Canberra
+E | Who played Crocodile Dundee? | Paul Hogan
+E+ | Which Australian soap opera is set on Ramsay Street? | Neighbours
+H | Which British explorer charted the east coast in 1770? | James Cook
+A | Which famous Sydney building was designed by the architect Jorn Utzon? | The Sydney Opera House
+S | Which duck-billed mammal lays eggs? | The platypus
+L | Which city hosts the Australian Open tennis? | Melbourne
+L+ | Which sport is played on a cricket oval with an oval ball and four posts at each end? | Australian rules football
+
+# New York City
+G | Coney Island is in which borough? | Brooklyn
+E | Which giant marshmallow man stomps through the city in Ghostbusters? | The Stay Puft Marshmallow Man
+E+ | In Ghostbusters (1984), which ancient god do the Ghostbusters fight on a rooftop? | Gozer
+H | What did the Dutch call their settlement there? | New Amsterdam
+A | Holden Caulfield wanders New York in which novel? | The Catcher in the Rye
+S | A giant model of which sea animal hangs in the American Museum of Natural History? | A blue whale
+L | Which famous foot race finishes in Central Park every November? | The New York City Marathon
+L+ | Which famous arena is home to the New York Knicks? | Madison Square Garden
+
+# Vampires
+G | Transylvania is in which country? | Romania
+G+ | In which English seaside town does Dracula come ashore? | Whitby
+E | What is Buffy the Vampire Slayer's surname? | Summers
+H | What was the gruesome nickname of Vlad III, who helped inspire Dracula's name? | The Impaler
+A | Who wrote Dracula? | Bram Stoker
+A+ | Who wrote Interview with the Vampire? | Anne Rice
+S | Which real flying mammals feed on blood? | Vampire bats
+L | Which sport do the Cullens play during a thunderstorm in Twilight? | Baseball
+
+# Fairy Tales
+G | Hamelin, home of the Pied Piper story, is in which country? | Germany
+E | Who voices Donkey in Shrek? | Eddie Murphy
+H | Which brothers published their famous collection of tales in 1812? | The Brothers Grimm
+A | What does Rumpelstiltskin spin straw into? | Gold
+A+ | In the Grimms' Cinderella, who helps her instead of a fairy godmother? | Birds in a tree on her mother's grave | A talking cat; Her father; A wise old woman
+S | Cinderella's coach starts out as which fruit? | A pumpkin
+S+ | In The Princess and the Pea, how many mattresses does the princess sleep on? | 20
+L | In a Brothers Grimm tale, twelve princesses wear out their shoes every night doing what? | Dancing
+
+# Greek Myths
+G | Which mountain was the home of the gods? | Mount Olympus
+G+ | The River Styx flows through which realm? | The underworld
+E | Which Greek myth hero got his own Disney film in 1997? | Hercules
+E+ | In which 2010 film does Liam Neeson shout "Release the Kraken!"? | Clash of the Titans
+H | Which city fell to the trick of the wooden horse? | Troy
+A | Which poet is credited with the Odyssey? | Homer
+S | Which planet has the Roman name for Zeus? | Jupiter
+L | A sportswear brand is named after Nike. What was Nike the goddess of? | Victory
+
+# TV Sitcoms
+G | The bar in Cheers is in which US city? | Boston
+G+ | The sitcom Frasier is set in which city? | Seattle
+E | Who played Rachel in Friends? | Jennifer Aniston
+E+ | What is the name of the paper company in the US version of The Office? | Dunder Mifflin
+H | M*A*S*H is set during which war? | The Korean War
+A | In How I Met Your Mother, Ted has which creative job designing buildings? | Architect
+S | Sheldon in The Big Bang Theory works in which branch of science? | Physics
+L | Which pub table game sits in Joey and Chandler's apartment in Friends? | Foosball (table football)
+
+# Hip-Hop
+G | Which New York borough is known as the birthplace of hip-hop? | The Bronx
+E | Who recorded "Lose Yourself"? | Eminem
+E+ | Which rapper's real name is Shawn Carter? | Jay-Z
+H | Which group had the 1979 hit "Rapper's Delight"? | The Sugarhill Gang
+A | Who wrote the hip-hop musical Hamilton? | Lin-Manuel Miranda
+S | Which record-playing machine do hip-hop DJs use for scratching? | A turntable
+S+ | Which company made the 808 drum machine heard on countless hip-hop records? | Roland
+L | Run-DMC wrote a 1986 song about which brand of trainers? | Adidas
+
+# Heavy Metal Music
+G | The band Rammstein comes from which country? | Germany
+G+ | The symphonic metal band Nightwish comes from which country? | Finland
+E | Which Black Sabbath singer was called the Prince of Darkness? | Ozzy Osbourne
+E+ | Which Metallica bassist died in a tour-bus crash in 1986? | Cliff Burton
+H | Iron Maiden's "Aces High" is about which 1940 air battle? | The Battle of Britain
+A | Metallica's "For Whom the Bell Tolls" is based on a novel by which author? | Ernest Hemingway
+S | Iron Maiden singer Bruce Dickinson is qualified to fly what? | Aeroplanes
+L | "Enter Sandman" was the entrance music of which New York Yankees pitcher? | Mariano Rivera
+
+# Classical Music
+G | In which Austrian city was Mozart born? | Salzburg
+E | Which 1984 film tells the story of Mozart and Salieri? | Amadeus
+E+ | Which Strauss waltz plays while a spaceship docks in 2001: A Space Odyssey? | The Blue Danube
+H | Beethoven first dedicated his Eroica symphony to which French leader? | Napoleon Bonaparte
+A | Who composed The Four Seasons? | Antonio Vivaldi
+S | Which of his senses did Beethoven lose? | Hearing
+S+ | How many keys does a standard piano have? | 88
+L | Whose recording of "Nessun dorma" became the theme of the 1990 football World Cup? | Luciano Pavarotti
+
+# Dance Styles
+G | Tango is the pride of Buenos Aires, the capital of which country? | Argentina
+E | In which 1987 film does Patrick Swayze teach Baby to dance? | Dirty Dancing
+E+ | Who plays Tony Manero in Saturday Night Fever? | John Travolta
+H | Which 1920s dance craze is named after a city in South Carolina? | The Charleston
+A | Who composed the ballet Swan Lake? | Pyotr Ilyich Tchaikovsky
+S | Ballet dancers fix their eyes on one spot while spinning to avoid what feeling? | Dizziness
+L | Breaking made its Olympic debut in which city in 2024? | Paris
+L+ | Which of these dances comes from Brazil? | Samba | Tango; Salsa; Flamenco
+
+# Food and Spices
+G | Paella comes from which country? | Spain
+E | Which 2007 Pixar film is about a rat who cooks in Paris? | Ratatouille
+E+ | What is the name of the rat who cooks in Ratatouille? | Remy
+H | Which Portuguese explorer opened the sea route to India's spices in 1498? | Vasco da Gama
+A | Who wrote Green Eggs and Ham? | Dr. Seuss
+A+ | Which Laura Esquivel novel begins each chapter with a recipe? | Like Water for Chocolate
+S | Which chemical makes chillies burn? | Capsaicin
+L | Which food do competitors race to eat at the Nathan's Famous contest every 4th of July? | Hot dogs
+
+# South African Food
+G | The Gatsby, a giant roll stuffed with chips, comes from which South African city? | Cape Town
+G+ | Which spiced mince dish with an egg topping is often called South Africa's national dish? | Bobotie
+E | Deena Naidoo won the first South African season of which TV cooking contest in 2012? | MasterChef
+H | Bunny chow was invented by which community in Durban? | The Indian community
+A | Which Afrikaans poet and doctor also wrote a famous book about Cape cooking? | C. Louis Leipoldt
+S | Rooibos naturally contains none of which stimulant found in ordinary tea? | Caffeine
+S+ | Rooibos grows naturally in only one mountain region. Which one? | The Cederberg
+L | Which public holiday is also celebrated as National Braai Day? | Heritage Day (24 September)
+
+# Johannesburg
+G | Which huge township got its name from the words "South Western Townships"? | Soweto
+G+ | Sandton's famous square, with a giant statue, is named after whom? | Nelson Mandela
+E | In which 2009 sci-fi film are aliens kept in a Johannesburg slum? | District 9
+H | The discovery of what in 1886 led to the founding of the city? | Gold
+H+ | Which Soweto street was home to both Nelson Mandela and Desmond Tutu? | Vilakazi Street
+A | Which Nobel Prize-winning author of July's People lived in Johannesburg? | Nadine Gordimer
+S | What is the World Heritage area near the city, famous for ancient human fossils, called? | The Cradle of Humankind
+L | Which stadium hosted the 2010 football World Cup final? | Soccer City (FNB Stadium)
+
+# Cape Town
+G | Which bay lies between the city and Robben Island? | Table Bay
+G+ | What is the name of the colourful old Cape Malay quarter on the slopes of Signal Hill? | Bo-Kaap
+E | What is the Afrikaans name of the minstrel carnival that fills the streets every New Year? | Kaapse Klopse
+H | Which Dutchman set up the first European settlement there in 1652? | Jan van Riebeeck
+H+ | In which year did Nelson Mandela give his first speech as a free man, from Cape Town City Hall? | 1990
+A | Which neighbourhood, torn down under apartheid, inspired a hit 1987 stage musical? | District Six
+S | Which world-famous botanical garden lies on the slopes of Table Mountain? | Kirstenbosch
+L | Which famous cycle race around the Peninsula do locals still call "the Argus"? | The Cape Town Cycle Tour
+
+# Durban and KwaZulu-Natal
+G | Which mountain range forms the province's border with Lesotho? | The Drakensberg
+E | Which KwaZulu-Natal choir sang with Paul Simon on the album Graceland? | Ladysmith Black Mambazo
+H | Which future leader of India was thrown off a train at Pietermaritzburg in 1893? | Mahatma Gandhi
+A | Cry, the Beloved Country begins with a lovely road running from which village into the hills? | Ixopo
+S | Hluhluwe-iMfolozi Park is famous for saving which large animal from extinction? | The white rhino
+S+ | Which World Heritage wetland park around Lake St Lucia is famous for its hippos and crocodiles? | iSimangaliso Wetland Park
+L | The Comrades Marathon is run between Durban and which other city? | Pietermaritzburg
+L+ | Which horse race in Durban is Africa's biggest? | The Durban July
+
+# Kruger Park and the Big Five
+G | Which country borders the Kruger Park to the east? | Mozambique
+G+ | Which river forms the park's northern border with Zimbabwe? | The Limpopo
+E | In the viral video "Battle at Kruger", buffaloes, lions and which reptile fight over a calf? | A crocodile
+H | The park is named after Paul Kruger, president of which old Boer republic? | The South African Republic (Transvaal)
+A | Which Percy FitzPatrick classic tells of a brave dog in the Lowveld? | Jock of the Bushveld
+S | Which member of the Big Five is the heaviest? | The elephant
+S+ | Which of these is NOT one of the Big Five? | The cheetah | The leopard; The buffalo; The rhino
+L | The Big Five were first named for being the hardest animals to do what to on foot? | Hunt
+
+# Nelson Mandela
+G | On which island did he spend 18 of his 27 years in prison? | Robben Island
+G+ | In which Eastern Cape village was he born? | Mvezo
+E | Who played him in the 2013 film Long Walk to Freedom? | Idris Elba
+H | With whom did he share the 1993 Nobel Peace Prize? | F. W. de Klerk
+H+ | What was his prison number on Robben Island? | 466/64
+A | What is the title of his autobiography? | Long Walk to Freedom
+A+ | Which W. E. Henley poem did he recite to fellow prisoners? | Invictus
+S | A fossil bird, Australopicus nelsonmandelai, was named after him. What kind of bird was it? | A woodpecker
+L | Which combat sport did he train in as a young man? | Boxing
+
+# Springbok Rugby
+G | In which country did the Springboks win the 2023 World Cup? | France
+G+ | In which city did the Springboks win the 2007 World Cup final? | Paris
+E | Who played captain Francois Pienaar in the film Invictus? | Matt Damon
+H | Who became the team's first black Test captain in 2018? | Siya Kolisi
+H+ | How many Rugby World Cups have the Springboks won? | 4
+A | Is Siya Kolisi's 2021 life story called Rise, Roar or Rush? | Rise
+S | What is the springbok's habit of leaping high into the air on stiff legs called? | Pronking (or stotting)
+L | Who kicked the winning drop goal in the 1995 World Cup final? | Joel Stransky
+
+# South African Sports Stars
+G | In which city did Chad le Clos beat Michael Phelps to Olympic gold in 2012? | London
+G+ | Wayde van Niekerk broke the 400 m world record at the Olympics in which city? | Rio de Janeiro
+E | Which cricket star released a pop album with the singer Ampie du Preez? | AB de Villiers
+E+ | Which South African golfer is nicknamed the Big Easy? | Ernie Els
+H | In 1996 Josiah Thugwane became the first black South African to win Olympic gold. In which event? | The marathon
+A | Complete the title of runner Caster Semenya's life story: "The Race to Be..." | Myself
+S | Natalie du Toit swam at the 2008 Olympics after losing part of which limb? | Her left leg
+L | Which golfer is nicknamed the Black Knight? | Gary Player
+
+# South African Football
+G | Orlando Pirates take their name from a suburb of which township? | Soweto
+E | Zakumi, the 2010 World Cup mascot, was what kind of animal? | A leopard
+E+ | What was the name of the official ball of the 2010 World Cup? | Jabulani
+H | In which year did Bafana Bafana win the Africa Cup of Nations at home? | 1996
+H+ | Who captained Bafana Bafana at the 2010 World Cup? | Aaron Mokoena
+A | The design of the Soccer City stadium is based on which African pot? | A calabash
+S | Which American space agency studied how the 2010 World Cup ball moved through the air? | NASA
+L | Who scored the first goal of the 2010 World Cup? | Siphiwe Tshabalala
+
+# South African Music
+G | Shosholoza was first sung by migrant workers coming by train from which modern country? | Zimbabwe
+E | Who made "Pata Pata" a worldwide hit in 1967? | Miriam Makeba
+E+ | Which jazz trumpeter had a 1968 US number one with "Grazing in the Grass"? | Hugh Masekela
+H | Which Johnny Clegg song called for the release of Nelson Mandela? | Asimbonanga
+A | Enoch Sontonga wrote which hymn, now part of the national anthem? | Nkosi Sikelel' iAfrika
+S | Master KG's "Jerusalema" cheered up the world during the spread of which disease? | Covid-19
+S+ | Which South African dance music style, with its deep log-drum bass, went global in the 2020s? | Amapiano
+L | Which Cape Town band sang the 2010 World Cup song "Waka Waka" with Shakira? | Freshlyground
+
+# South African Movies and TV
+G | The Gods Must Be Crazy is about a San man from which desert? | The Kalahari
+E | Which South African comedian took over The Daily Show in 2015? | Trevor Noah
+E+ | Which Afrikaans soap opera is set in the Pretoria suburb of Hillside? | 7de Laan
+H | In which decade did television first come to South Africa? | The 1970s (1976)
+H+ | In which year did television broadcasts start in South Africa? | 1976
+A | The Oscar-winning film Tsotsi is based on a novel by which playwright? | Athol Fugard
+S | Which small Kalahari animals starred in a TV series about the Whiskers family? | Meerkats
+L | The documentary series Chasing the Sun follows which national team? | The Springboks
+
+# South African History
+G | Which city is the country's judicial capital? | Bloemfontein
+G+ | Which city is NOT one of South Africa's three capitals? | Johannesburg | Pretoria; Cape Town; Bloemfontein
+E | In which 1987 film does Denzel Washington play Steve Biko? | Cry Freedom
+H | In which year did the Soweto uprising take place? | 1976
+H+ | Which schoolboy, shot on 16 June 1976, became the symbol of the Soweto uprising? | Hector Pieterson
+A | Which author of the novel Mhudi helped found the party that became the ANC? | Sol Plaatje
+S | Which fossil skull of a child, found in 1924, helped show that humans began in Africa? | The Taung Child
+L | From which big sports event was the country shut out between 1964 and 1992? | The Olympics
+
+# South African Languages
+G | In which province is isiXhosa the most widely spoken home language? | The Eastern Cape
+E | In the film Black Panther, the people of Wakanda speak which South African language? | isiXhosa
+H | What became the 12th official language in 2023? | South African Sign Language
+A | The national motto is written in the old language of which people? | The San
+S | What are the popping tongue sounds in isiXhosa and isiZulu called? | Clicks
+S+ | The click sounds in isiXhosa and isiZulu were borrowed from which family of languages? | The Khoisan languages
+L | What does "Bafana Bafana" mean in English? | "The boys, the boys"
+L+ | What is the nickname of the women's national football team? | Banyana Banyana
+
+# Afrikaans
+G | In which neighbouring country is Afrikaans also widely spoken? | Namibia
+G+ | In which town does the Afrikaans Language Monument stand? | Paarl
+E | Which old song longs for a girl "down by the green thorn tree" at the Mooi River? | Sarie Marais
+E+ | Which English word does NOT come from Afrikaans? | Kangaroo | Trek; Commando; Apartheid
+H | Some of the first Afrikaans texts, by Cape Muslims, were written in which alphabet? | Arabic
+A | Whose poem about a dead child did Nelson Mandela read to Parliament in 1994? | Ingrid Jonker
+S | Which animal's name is Afrikaans for "earth pig"? | The aardvark
+L | In which Afrikaner sport do players throw wooden pins at a stake? | Jukskei
+
+# South African Inventions
+G | Dolosse, the giant concrete blocks that protect harbours, were first used in which coastal city? | East London
+E | Which loud plastic horn became world famous at the 2010 World Cup? | The vuvuzela
+H | At which Cape Town hospital was the first human heart transplant done in 1967? | Groote Schuur
+H+ | What was the name of the world's first heart-transplant patient? | Louis Washkansky
+A | Mark Shuttleworth's Ubuntu software takes its name from an African philosophy of what? | Humanity to others
+S | Johannesburg-born Allan Cormack won a Nobel Prize for work on which hospital scanner? | The CT (CAT) scanner
+L | What does a Kreepy Krauly clean? | Swimming pools
+L+ | Which South African glue is said to have helped hold the Apollo moon landers together? | Pratley Putty
+
+# The Zulu Kingdom
+G | The old Zulu Kingdom lay in which modern province? | KwaZulu-Natal
+G+ | At which hill did the Zulu army defeat the British in January 1879? | Isandlwana
+E | Which British actor became a star in the 1964 film Zulu? | Michael Caine
+E+ | Which 1986 TV series starred Henry Cele as the great king? | Shaka Zulu
+H | Which king built the Zulu nation in the early 1800s? | Shaka
+A | Traditional Zulu "love letters" carry messages in the colours of what? | Beads
+S | Traditional Zulu shields are made from the skin of which animal? | The cow
+L | Which traditional combat sport uses one stick to attack and one to defend? | Stick fighting
+
+# The South African Coast
+G | What is the southernmost point of Africa? | Cape Agulhas
+G+ | Which Wild Coast rock formation has a huge arch the sea pours through? | Hole in the Wall
+E | Which Oscar-winning documentary is about a diver's friendship in a Cape kelp forest? | My Octopus Teacher
+H | Which Portuguese sailor was the first European to round the Cape, in 1488? | Bartolomeu Dias
+A | Which ghost ship of the Cape became the title of a Wagner opera? | The Flying Dutchman
+S | Which "living fossil" fish turned up in a net near East London in 1938? | The coelacanth
+L | Jeffreys Bay is world famous for which sport? | Surfing
+L+ | What is the winter migration of huge shoals of fish up the KwaZulu-Natal coast called? | The sardine run
+
+# The Anglo-Boer War
+G | Which town did Baden-Powell hold through a siege of 217 days? | Mafeking (Mahikeng)
+E | Which 1980 film is about Australian soldiers court-martialled during the war? | Breaker Morant
+H | Which future British prime minister escaped from a prison in Pretoria? | Winston Churchill
+A | What is the title of Deneys Reitz's famous book about fighting on the Boer side? | Commando
+S | What killed more British soldiers than the fighting did? | Disease
+S+ | What did the British set up to hold Boer women and children, where thousands died of disease? | Concentration camps
+L | Which youth movement did the siege hero Baden-Powell go on to found? | The Scouts
+
+# The Struggle Against Apartheid
+G | Rivonia, which gave its name to Mandela's famous trial, is a suburb of which city? | Johannesburg
+G+ | Police killed 69 protesters at which township near Vereeniging in 1960? | Sharpeville
+E | Which American singer, star of Searching for Sugar Man, was a hero to young white South Africans? | Rodriguez
+H | Which document was adopted at Kliptown in 1955? | The Freedom Charter
+A | Complete the title of Athol Fugard's 1982 play: "Master Harold... and the..." | Boys
+A+ | Which 1984 song by The Special AKA demanded Mandela's release? | Free Nelson Mandela
+S | In the unscientific "pencil test", a pencil was pushed into what to decide a person's race? | Their hair
+L | The Springboks' 1981 tour caused huge protests in which country? | New Zealand
+
+# Famous South Africans
+G | Elon Musk was born in which city? | Pretoria
+G+ | Trevor Noah grew up in which township? | Soweto
+E | Which Pretoria-born actor played the evil Imhotep in The Mummy? | Arnold Vosloo
+H | Which archbishop won the 1984 Nobel Peace Prize? | Desmond Tutu
+H+ | How many South Africans have won the Nobel Peace Prize? | 4
+A | Which fantasy author was born in Bloemfontein in 1892? | J. R. R. Tolkien
+S | Who became the first South African in space in 2002? | Mark Shuttleworth
+L | Who was Formula 1 world champion in 1979? | Jody Scheckter
+
+# South African Books and Writers
+G | Nobel winner J. M. Coetzee moved to which country in 2002? | Australia
+G+ | Olive Schreiner's The Story of an African Farm is set in which semi-desert region? | The Karoo
+E | John Malkovich starred in a 2008 film of which J. M. Coetzee novel? | Disgrace
+H | Antjie Krog's Country of My Skull is about which post-apartheid commission? | The Truth and Reconciliation Commission
+A | Which writer invented the storyteller Oom Schalk Lourens? | Herman Charles Bosman
+S | The poet Eugene Marais wrote The Soul of the White Ant. Which insects did he study? | Termites
+L | In The Power of One, a boy dreams of becoming world champion in which sport? | Boxing
+L+ | Which author wrote The Power of One? | Bryce Courtenay
+
+# South Africa's Neighbours
+G | Victoria Falls lies on the border between Zimbabwe and which country? | Zambia
+G+ | Which country does NOT border South Africa? | Zambia | Botswana; Namibia; Mozambique
+E | Mad Max: Fury Road was filmed mostly in the desert of which country? | Namibia
+H | Which country was called Rhodesia before 1980? | Zimbabwe
+H+ | Swaziland changed its name to what in 2018? | Eswatini
+A | The No. 1 Ladies' Detective Agency books are set in which country? | Botswana
+S | The welwitschia plant of the Namib can live over 1,000 years. How many leaves does it grow? | Two
+L | In which mountain kingdom can you ski at the Afriski resort? | Lesotho
+
+# India
+G | In which city is the Taj Mahal? | Agra
+G+ | Which Indian state is famous for its backwaters and houseboats? | Kerala
+E | What is Mumbai's Hindi film industry called? | Bollywood
+H | In which year did India become independent from Britain? | 1947
+H+ | Who was India's first prime minister? | Jawaharlal Nehru
+A | Which Bengali poet became the first non-European to win the Nobel Prize in Literature, in 1913? | Rabindranath Tagore
+S | In 2023 India became the first country to land a spacecraft near which part of the Moon? | The south pole
+L | Which board game grew out of the old Indian war game chaturanga? | Chess
+
+# China
+G | What is the longest river in China? | The Yangtze
+G+ | How many time zones does China officially use? | 1
+E | Which martial arts star made Enter the Dragon? | Bruce Lee
+H | What was buried to guard the tomb of the first emperor? | The Terracotta Army
+A | Which general is said to have written The Art of War? | Sun Tzu
+S | Giant pandas eat almost nothing but which plant? | Bamboo
+S+ | Which Chinese invention was made from saltpetre, charcoal and sulphur? | Gunpowder
+L | Which city was the first to host both the Summer and Winter Olympics? | Beijing
+
+# Italy
+G | Vatican City is one tiny country inside Italy. What is the other? | San Marino
+E | Who directed La Dolce Vita? | Federico Fellini
+H | Which general led the Redshirts who helped unite Italy? | Giuseppe Garibaldi
+A | Who wrote The Divine Comedy? | Dante Alighieri
+A+ | Who wrote the medieval murder mystery The Name of the Rose? | Umberto Eco
+S | Which scientist was put under house arrest for saying that the Earth goes round the Sun? | Galileo Galilei
+S+ | Which Italian invented the electric battery and gave his name to the volt? | Alessandro Volta
+L | What is the name of the wild horse race run in the main square of Siena? | The Palio
+
+# Germany
+G | Which river flows through Cologne? | The Rhine
+E | Which German band had a worldwide hit with "99 Luftballons"? | Nena
+H | In which year did the Berlin Wall fall? | 1989
+H+ | In which city were Nazi leaders put on trial after the war? | Nuremberg
+A | Who wrote the play Faust? | Johann Wolfgang von Goethe
+S | What did Wilhelm Rontgen discover in 1895? | X-rays
+L | What is Munich's famous beer festival called? | Oktoberfest
+L+ | In which month does most of Oktoberfest take place? | September | October; November; August
+
+# Greece
+G | What is the largest Greek island? | Crete
+G+ | Which Greek island was the main filming location for Mamma Mia!? | Skopelos
+E | Which 2008 musical film full of ABBA songs is set on a Greek island? | Mamma Mia!
+H | A legendary messenger ran to Athens with news of which battle? | Marathon
+A | The Parthenon was built in honour of which goddess? | Athena
+S | Which Greek letter stands for the number 3.14? | Pi
+S+ | Which Greek mathematician is said to have shouted "Eureka!" in his bath? | Archimedes
+L | At which ancient site is the Olympic flame lit before every Games? | Olympia
+
+# Ireland
+G | Which river flows through Dublin? | The Liffey
+E | Which Irish band recorded The Joshua Tree? | U2
+E+ | Which Irish band sang "Zombie" in 1994? | The Cranberries
+H | The failure of which crop caused the Great Famine of the 1840s? | The potato
+A | Which author sent Leopold Bloom wandering around Dublin in Ulysses? | James Joyce
+S | Which reptiles are famously missing from Ireland, thanks to Saint Patrick or the Ice Age? | Snakes
+S+ | The columns of the Giant's Causeway are made of which volcanic rock? | Basalt
+L | In which Irish sport do players hit a ball called a sliotar with a wooden stick? | Hurling
+
+# Scotland
+G | Which city lies near the northern end of Loch Ness? | Inverness
+E | Who played William Wallace in Braveheart? | Mel Gibson
+E+ | Which 1996 film follows a group of heroin addicts in Edinburgh? | Trainspotting
+H | Which Scottish king won the Battle of Bannockburn? | Robert the Bruce
+A | Which poet wrote the words of "Auld Lang Syne"? | Robert Burns
+S | What was the name of the sheep cloned near Edinburgh in 1996? | Dolly
+S+ | Which Scottish engineer improved the steam engine and gave his name to a unit of power? | James Watt
+L | What do they call the long wooden pole that is tossed at the Highland Games? | The caber
+
+# London
+G | The prime meridian runs through which part of London? | Greenwich
+E | Which TV soap is set in Albert Square? | EastEnders
+E+ | Which 2003 Christmas film follows eight couples around London? | Love Actually
+H | The Great Fire of 1666 started in what kind of shop? | A bakery
+A | Which storybook bear is named after a railway station? | Paddington
+A+ | On which London street do the Banks family live in Mary Poppins? | Cherry Tree Lane
+S | In 1854 Dr John Snow traced an outbreak of which disease to a water pump? | Cholera
+L | Which football stadium has a giant arch over it? | Wembley
+
+# Brazil
+G | What is the capital of Brazil? | Brasilia
+E | What is the name of Rio's huge samba street party? | Carnival
+E+ | Which 1964 bossa nova hit is about a girl walking to the beach in Rio? | The Girl from Ipanema
+H | Which country ruled Brazil as a colony? | Portugal
+A | Which Brazilian author wrote The Alchemist? | Paulo Coelho
+S | What colour is the famous river dolphin of the Amazon? | Pink
+L | Who is the only player to win three football World Cups? | Pele
+L+ | How many times has Brazil won the men's football World Cup? | 5
+
+# Spain
+G | Which British territory sits at the southern tip of Spain? | Gibraltar
+G+ | Which Spanish city is home to the Alhambra palace? | Granada
+E | In which TV series do robbers wear red overalls and Dali masks? | Money Heist
+H | Which general ruled as dictator until 1975? | Francisco Franco
+A | Who wrote Don Quixote? | Miguel de Cervantes
+A+ | Which Spanish court painter created Las Meninas? | Diego Velazquez
+S | Which costly spice, used in paella, comes from a crocus flower? | Saffron
+L | What do people throw at each other at the festival in Bunol? | Tomatoes
+
+# Africa, the Continent
+G | What is the largest country in Africa by area? | Algeria
+E | What is Nigeria's film industry nicknamed? | Nollywood
+E+ | In which country is the 2006 film The Last King of Scotland set? | Uganda
+H | Haile Selassie was emperor of which country? | Ethiopia
+A | Which Nigerian author wrote Things Fall Apart? | Chinua Achebe
+S | Which fat-trunked African tree is nicknamed the upside-down tree? | The baobab
+L | Which country does the marathon great Eliud Kipchoge come from? | Kenya
+L+ | Which country won the Africa Cup of Nations played in 2022? | Senegal
+
+# Rivers of the World
+G | Which river flows through Vienna, Budapest and Belgrade? | The Danube
+G+ | Which river carries the most water into the sea? | The Amazon | The Nile; The Mississippi; The Yangtze
+E | Which river has a bridge in the title of a 1957 war film? | The Kwai
+H | Which small river did Julius Caesar cross to start a civil war? | The Rubicon
+A | Which children's classic is about Ratty and Mole's life on the river? | The Wind in the Willows
+S | What is the fan of channels and mud where a river meets the sea called? | A delta
+S+ | What is the curved lake left behind when a river cuts off one of its bends called? | An oxbow lake
+L | Oxford and Cambridge race rowing boats on which river? | The Thames
+
+# The Vikings
+G | The Vikings came mainly from Norway, Sweden and which other modern country? | Denmark
+G+ | Vikings named which icy island "green" to attract settlers? | Greenland
+E | What is the name of the Viking boy in How to Train Your Dragon? | Hiccup
+E+ | Which Marvel villain is based on the Norse god of mischief? | Loki
+H | Which Viking explorer reached North America around the year 1000? | Leif Erikson
+A | What are the letters of the Viking alphabet called? | Runes
+S | Which wireless technology is named after a Viking king? | Bluetooth
+L | Fans of which country made the "Viking clap" famous at football's Euro 2016? | Iceland
+
+# The Middle Ages
+G | The great medieval city of Constantinople is known by what name today? | Istanbul
+E | What do Monty Python's knights bang together to sound like horses? | Coconuts
+E+ | In Monty Python and the Holy Grail, what does the Black Knight say after losing an arm? | 'Tis but a scratch
+H | Which famous charter did King John of England agree to in 1215? | Magna Carta
+H+ | How many years did the Hundred Years' War actually last? | 116
+A | Who wrote The Canterbury Tales? | Geoffrey Chaucer
+S | Which tiny insects, carried by rats, are blamed for spreading the Black Death? | Fleas
+L | In which sport did knights charge at each other with lances? | Jousting
+
+# World War I
+G | In which city was Archduke Franz Ferdinand shot? | Sarajevo
+G+ | The Battle of the Somme was fought in which country? | France
+E | Which 2019 war film was made to look like one continuous shot? | 1917
+H | On the 11th day of which month did the fighting stop in 1918? | November
+H+ | Which liner, sunk by a German U-boat in 1915, helped turn Americans against Germany? | The Lusitania
+A | Who wrote All Quiet on the Western Front? | Erich Maria Remarque
+S | Which Nobel-winning scientist set up mobile X-ray units for wounded soldiers? | Marie Curie
+L | Which sport are enemy soldiers said to have played during the 1914 Christmas truce? | Football
+
+# The Moon
+G | Apollo 11 landed in which "sea" on the Moon? | The Sea of Tranquility
+E | Wallace and Gromit fly to the Moon to find which food? | Cheese
+E+ | In which 1902 film does a rocket land in the eye of the Man in the Moon? | A Trip to the Moon
+H | Who was the second person to walk on the Moon? | Buzz Aldrin
+A | Which French author wrote From the Earth to the Moon in 1865? | Jules Verne
+S | The Moon's gravity causes which daily movement of the sea? | The tides
+S+ | Why do we always see the same side of the Moon? | It spins once for every trip round the Earth | It doesn't spin at all; The Earth blocks the other side; The far side is always dark
+L | At which Chinese festival do families admire the full Moon and share round cakes? | The Mid-Autumn Festival
+
+# Tea
+G | Darjeeling tea comes from which country? | India
+G+ | Which country drinks the most tea per person? | Turkey
+E | Which Star Trek captain orders "Tea, Earl Grey, hot"? | Captain Picard
+H | The clipper Cutty Sark was built to race home with tea from which country? | China
+H+ | In which year was the Boston Tea Party? | 1773
+A | Who hosts the tea party in Alice's Adventures in Wonderland? | The Mad Hatter
+S | Black, green and white tea all come from a kind of which garden shrub: rose, camellia or lavender? | Camellia
+L | Bubble tea, with its chewy tapioca balls, was invented on which island? | Taiwan
+
+# Cheese
+G | Gouda comes from which country? | The Netherlands
+G+ | Parmesan takes its name from which Italian city? | Parma
+E | Which crumbly English cheese is Wallace's favourite in Wallace and Gromit? | Wensleydale
+H | Which French president asked how anyone could govern a country with so many cheeses? | Charles de Gaulle
+A | In which adventure novel does the castaway Ben Gunn dream of toasted cheese? | Treasure Island
+S | What living things make the gas that forms the holes in Swiss cheese? | Bacteria
+L | In which country do people chase a rolling cheese down steep Cooper's Hill? | England
+L+ | Which cheese goes in a traditional Greek salad? | Feta
+
+# Wine
+G | Rioja comes from which country? | Spain
+G+ | Port wine takes its name from which city? | Porto
+E | Which band had a hit with a reggae version of "Red Red Wine"? | UB40
+H | Sweet wine from which Cape Town estate was sent to Napoleon in exile? | Constantia
+A | Which Greek god of wine is painted wearing vine leaves? | Dionysus
+S | Pinotage was bred in South Africa by crossing Cinsaut with which other grape? | Pinot noir
+L | What do you call the wine expert in a smart restaurant? | A sommelier
+L+ | How many ordinary 750 ml bottles of wine fit in a magnum? | 2
+
+# Elephants
+G | Which African country has the most elephants? | Botswana
+E | Which Disney elephant can fly with his ears? | Dumbo
+E+ | In The Jungle Book (1967), what is the name of the elephant colonel? | Colonel Hathi
+H | Which general took war elephants over the Alps to attack Rome? | Hannibal
+A | Which French storybook elephant becomes a king in a green suit? | Babar
+A+ | Which Dr. Seuss elephant "meant what he said and said what he meant"? | Horton
+S | About how many months is an elephant pregnant? | 22
+L | The Elephants is the nickname of which West African football team? | Ivory Coast
+
+# Horses
+G | The white Lipizzaner horses perform at the Spanish Riding School in which city? | Vienna
+E | Which 2011 Steven Spielberg film follows a horse through World War I? | War Horse
+E+ | What is the name of the Lone Ranger's horse? | Silver
+H | What was the name of Alexander the Great's horse? | Bucephalus
+A | Who wrote Black Beauty? | Anna Sewell
+A+ | What is the name of Don Quixote's horse? | Rocinante
+S | A horse's height is measured in which unit? | Hands
+L | In which sport do riders hit a ball with long mallets? | Polo
+
+# Snakes
+G | The green anaconda, the heaviest snake, lives on which continent? | South America
+E | Which film hero hates snakes more than anything? | Indiana Jones
+E+ | What is the name of Voldemort's snake in Harry Potter? | Nagini
+H | Which queen is said to have died from the bite of an asp? | Cleopatra
+A | What is the name of the python in The Jungle Book? | Kaa
+S | Which body part does a snake flick out to pick up smells? | Its tongue
+S+ | Which is the most venomous land snake in the world? | The inland taipan | The black mamba; The king cobra; The rattlesnake
+L | The board game Snakes and Ladders began in which country? | India
+
+# Sharks
+G | Gansbaai, famous for cage diving with great whites, is in which country? | South Africa
+G+ | In which bay near Cape Town do great white sharks leap out of the water to catch seals? | False Bay
+E | Which "doo doo doo" children's song became the most watched video on YouTube? | Baby Shark
+E+ | In Jaws, what is the name of the island where the shark attacks? | Amity Island
+H | What was the giant prehistoric shark with teeth as big as a hand called? | Megalodon
+A | Which British artist put a dead shark in a glass tank and called it art? | Damien Hirst
+S | A shark's skeleton has no bones. What is it made of? | Cartilage
+L | The Sharks rugby team play their home games in which South African city? | Durban
+
+# Penguins
+G | In the wild, emperor penguins live only on which continent? | Antarctica
+G+ | At which beach near Simon's Town can you swim among penguins? | Boulders Beach
+E | In which 2006 animated film does a penguin tap-dance? | Happy Feet
+E+ | In Madagascar, what is the name of the penguins' leader? | Skipper
+H | In 1911, whose expedition sent men through the Antarctic winter to collect penguin eggs? | Captain Scott's
+A | The publisher Penguin Books started in which country in 1935? | Britain
+S | Which emperor penguin parent keeps the egg warm: the mother or the father? | The father
+L | A penguin at Edinburgh Zoo is an honorary officer in the guard of which country's king? | Norway
+
+# Sherlock Holmes
+G | On which London street does he live? | Baker Street
+G+ | What is the full Baker Street house number where he lives? | 221B
+E | Who played him in the BBC series Sherlock? | Benedict Cumberbatch
+E+ | Which actor played Dr Watson alongside Robert Downey Jr.? | Jude Law
+H | Which queen was on the throne when the first story appeared in 1887? | Queen Victoria
+A | Which novel is about a ghostly dog on Dartmoor? | The Hound of the Baskervilles
+S | Which insects does he keep after he retires? | Bees
+L | Which musical instrument does he play to relax? | The violin
+
+# The Lord of the Rings
+G | In which country were the films shot? | New Zealand
+G+ | In which New Zealand town can you visit the Hobbiton film set? | Matamata
+E | Who played Gandalf? | Ian McKellen
+E+ | Who played Gollum? | Andy Serkis
+H | In which decade was the book first published? | The 1950s (1954)
+A | What is the title of the first volume? | The Fellowship of the Ring
+S | Fossils of tiny ancient humans, nicknamed "hobbits", were found on an island in which country? | Indonesia
+L | Whose 111th birthday party opens the story? | Bilbo Baggins
+
+# Tintin and Asterix
+G | Tintin's creator, Herge, came from which country? | Belgium
+G+ | In which part of Gaul is Asterix's village? | Armorica (Brittany)
+E | Complete the 2011 Tintin film title: "The Secret of the..." | Unicorn
+H | Asterix's village holds out against which Roman leader? | Julius Caesar
+A | What is the name of Tintin's little white dog? | Snowy
+A+ | What is the name of Tintin's whisky-loving sea captain friend? | Captain Haddock
+S | Which absent-minded, hard-of-hearing scientist is Tintin's friend? | Professor Calculus
+L | Obelix loves hunting and eating which animal? | Wild boar
+
+# British Comedy Shows
+G | Fawlty Towers is set in which English seaside town? | Torquay
+E | Who plays Mr Bean? | Rowan Atkinson
+E+ | What is the name of Basil Fawlty's Spanish waiter? | Manuel
+H | Blackadder Goes Forth is set during which war? | World War I
+H+ | In Blackadder, what is the name of Edmund's grubby servant? | Baldrick
+A | In 'Allo 'Allo!, what kind of stolen artwork is hidden in Rene's cafe? | A painting
+S | In The IT Crowd, what is Roy's standard advice for any broken computer? | Turn it off and on again
+L | What is the name of Del Boy's local pub in Only Fools and Horses? | The Nag's Head
+
+# The Band Queen
+G | Freddie Mercury was born on which African island? | Zanzibar
+E | Who won an Oscar for playing Freddie Mercury? | Rami Malek
+E+ | Which Queen song do Wayne and Garth headbang to in the car in Wayne's World? | Bohemian Rhapsody
+H | At which stadium did they steal the show at Live Aid in 1985? | Wembley
+H+ | In which year did Freddie Mercury die? | 1991
+A | Which of their albums is named after a Marx Brothers film: "A Night at the..." | Opera
+S | Before the band, drummer Roger Taylor studied to look after which part of the body? | Teeth
+L | Which 1978 song says "I want to ride" about a two-wheeler? | Bicycle Race
+
+# Reggae Music
+G | Reggae was born on which island? | Jamaica
+G+ | In which Jamaican village was Bob Marley born? | Nine Mile
+E | Who sang "No Woman, No Cry"? | Bob Marley
+E+ | Who sang "The Harder They Come" and starred in the film of the same name? | Jimmy Cliff
+H | Many reggae stars followed which religion that honours Haile Selassie? | Rastafari
+A | Reggae art often uses the colours of the Ethiopian flag: red, gold and what? | Green
+S | What is the repeating sound effect used so much in dub reggae called? | Echo
+L | Which sport did Bob Marley love to play? | Football
+
+# Opera
+G | In which Italian city is the opera house La Scala? | Milan
+G+ | In which city is the Bolshoi Theatre? | Moscow
+E | Which superstar tenor sang with Domingo and Carreras as the Three Tenors? | Luciano Pavarotti
+E+ | Which of these operas is NOT by Puccini? | Carmen | La Boheme; Tosca; Madama Butterfly
+H | Verdi's Aida is set in which ancient land? | Egypt
+A | Who composed The Magic Flute? | Wolfgang Amadeus Mozart
+S | What can a very loud, high note at the right pitch do to a wine glass? | Shatter it
+L | In Carmen, Escamillo is a star of which dangerous spectator sport? | Bullfighting
+
+# Formula 1
+G | The Monza circuit is in which country? | Italy
+G+ | The Suzuka circuit is in which country? | Japan
+E | Which 2013 film is about the rivalry between James Hunt and Niki Lauda? | Rush
+H | Which Brazilian champion was killed at Imola in 1994? | Ayrton Senna
+A | Which animal is on the Ferrari badge? | A horse
+A+ | Ferrari's prancing horse first appeared on the plane of a pilot in which war? | World War I
+S | The titanium "halo" on the car protects which part of the driver? | The head
+L | Lewis Hamilton shares the record of seven world titles with which German? | Michael Schumacher
+
+# Golf
+G | The Old Course at St Andrews is in which country? | Scotland
+G+ | The Masters is played every year in which US state? | Georgia
+E | In which 1996 comedy does a failed ice hockey player take up golf? | Happy Gilmore
+H | Golf returned to the Olympics in 2016, after how long: about 50, 80 or 110 years? | About 110 years (since 1904)
+A | In an Ian Fleming novel, James Bond plays golf against which gold-loving villain? | Goldfinger
+S | What are the little dents that help a golf ball fly further called? | Dimples
+L | What is one shot under par called? | A birdie
+L+ | What is three shots under par on one hole called? | An albatross (double eagle)
+
+# Cycling
+G | Copenhagen, one of the best cities in the world for cyclists, is in which country? | Denmark
+G+ | Which mountain, the "Giant of Provence", is a famous Tour de France climb? | Mont Ventoux
+E | Which classic 1948 Italian film is about a man whose bike is stolen? | Bicycle Thieves
+H | Which cyclist lost seven Tour de France titles for doping? | Lance Armstrong
+A | Picasso made a famous bull's head from handlebars and which other bicycle part? | The seat
+S | What did John Boyd Dunlop fill with air to make cycling more comfortable? | Tyres
+L | The three grand tours are in France, Italy and which other country? | Spain
+L+ | How many stages does the Tour de France usually have? | 21
+
+# Chess
+G | World champion Magnus Carlsen comes from which country? | Norway
+E | Which 2020 Netflix series is about an orphan who becomes a chess star? | The Queen's Gambit
+E+ | Which song from the 1984 musical Chess is set in a Thai city? | One Night in Bangkok
+H | In 1972 Bobby Fischer beat which Soviet champion in Iceland? | Boris Spassky
+A | The Lewis chessmen, carved in the 1100s, are made mostly from the tusks of which animal? | The walrus
+S | AlphaZero, which taught itself superhuman chess, is what kind of thing? | A computer program (AI)
+L | Which is the only piece that can jump over others? | The knight
+L+ | How many pieces does each player start a game with? | 16
+
+# Bridges
+G | The Ponte Vecchio, lined with shops, is in which Italian city? | Florence
+G+ | The Charles Bridge crosses the Vltava in which city? | Prague
+E | The TV crime series The Bridge begins with a body between Denmark and which country? | Sweden
+H | The old bridge at Mostar, destroyed in war in 1993, is in which country? | Bosnia and Herzegovina
+A | Which Impressionist painted the Japanese bridge in his own garden? | Claude Monet
+S | What type of bridge hangs from big cables strung between towers? | A suspension bridge
+S+ | Which bridge was shaken to pieces by the wind in 1940? | The Tacoma Narrows Bridge | The Golden Gate Bridge; The Brooklyn Bridge; The Forth Bridge
+L | What do thrill-seekers do from the Bloukrans Bridge in South Africa? | Bungee jump
+
+# Ships
+G | The Vasa, a warship that sank in 1628, is in a museum in which city? | Stockholm
+E | Who sang "My Heart Will Go On" for the film Titanic? | Celine Dion
+E+ | What is the name of Captain Ahab's ship in Moby-Dick? | The Pequod
+H | On which ship did Charles Darwin sail around the world? | HMS Beagle
+A | Which bird does the Ancient Mariner shoot in Coleridge's poem? | An albatross
+S | Which ancient Greek's principle explains why ships float? | Archimedes
+S+ | What is a ship's speed of one nautical mile per hour called? | A knot
+L | Yachts race for which trophy, the oldest in international sport? | The America's Cup
+
+# Time and Calendars
+G | Which imaginary line in the Pacific separates one day from the next? | The International Date Line
+E | What is Doctor Who's time machine called? | The TARDIS
+H | The month of July is named after which Roman? | Julius Caesar
+A | Who painted melting clocks in The Persistence of Memory? | Salvador Dali
+S | How many days are there in a leap year? | 366
+S+ | Which months have 28 days? | All of them | Only February; None of them; Only February in a leap year
+L | How many minutes does each half of a football match last, before added time? | 45
+L+ | How many minutes of playing time are there in an NBA game? | 48
+
+# Languages of the World
+G | German, French, Italian and Romansh are the national languages of which country? | Switzerland
+E | Which alien language from Star Trek can people really learn to speak? | Klingon
+E+ | Name one of the elvish languages J. R. R. Tolkien invented. | Quenya or Sindarin
+H | Which stone helped scholars to read Egyptian hieroglyphs? | The Rosetta Stone
+A | In which language did Leo Tolstoy write War and Peace? | Russian
+S | How many raised dots can there be in one braille letter? | Six
+L | Judo, karate and sudoku are words from which language? | Japanese
+L+ | Which language has the most native speakers? | Mandarin Chinese | English; Spanish; Hindi
+
+# Flags
+G | Which is the only country whose flag does not have four sides? | Nepal
+E | What is the name of the pirate flag with a skull and bones? | The Jolly Roger
+E+ | Which flag is waved as the winner crosses the line in a Formula 1 race? | The chequered flag
+H | The Union Jack combines the crosses of England, Scotland and which other land? | Ireland
+A | How many colours are there in the design of the South African flag? | Six
+A+ | How many stars are on the flag of the European Union? | 12
+S | Which star constellation is on the flags of both Australia and New Zealand? | The Southern Cross
+L | Clean, safe beaches are awarded a flag of which colour? | Blue
+
+# The Bible
+G | In which town was Jesus born? | Bethlehem
+G+ | On which mountain did Moses receive the Ten Commandments? | Mount Sinai
+E | Which Andrew Lloyd Webber musical is about a man with a colourful coat? | Joseph and the Amazing Technicolor Dreamcoat
+H | The Dead Sea Scrolls were found hidden in what kind of places? | Caves
+A | What is the first book of the Bible? | Genesis
+A+ | How many of each kind of animal did Moses take onto the ark? | None, it was Noah | Two; Seven; One
+S | Which insects ate all the crops in one of the plagues of Egypt? | Locusts
+L | Which weapon did the shepherd David use against Goliath? | A sling
+
+# The Arctic and Antarctica
+G | Which pole lies in the middle of an ocean: the North or the South? | The North Pole
+G+ | The Svalbard islands belong to which country? | Norway
+E | Who narrated the BBC nature series Frozen Planet? | David Attenborough
+E+ | Which 1982 John Carpenter horror film is set at an Antarctic research station? | The Thing
+H | Who led the first team to reach the South Pole, in 1911? | Roald Amundsen
+A | In which Philip Pullman novel does Lyra meet armoured polar bears? | Northern Lights (The Golden Compass)
+S | The long "horn" of a narwhal is really what? | A tooth
+L | Lewis Pugh swam 1 km at the North Pole to warn people about what? | Climate change
+
+# Trees
+G | The leaf of which tree is on the flag of Canada? | The maple
+G+ | Which country produces most of the world's cork? | Portugal | Spain; France; Italy
+E | Which walking tree in Guardians of the Galaxy says only his own name? | Groot
+H | Seeing an apple fall from a tree is said to have inspired which scientist? | Isaac Newton
+A | What are the talking tree giants in The Lord of the Rings called? | Ents
+S | What do you count inside a tree trunk to find its age? | The rings
+S+ | Which kind of tree has living specimens more than 4,800 years old? | The bristlecone pine
+L | What is the Japanese hobby of growing tiny trees in pots called? | Bonsai
+
+# Gardens and Flowers
+G | The famous Keukenhof tulip gardens are in which country? | The Netherlands
+E | What does the plant in Little Shop of Horrors like to eat? | People (blood)
+H | In the 1630s, which flower's bulbs sold for as much as a house in Holland? | The tulip
+A | Who painted a famous series of sunflowers in Arles? | Vincent van Gogh
+A+ | Which poet "wandered lonely as a cloud" and came upon daffodils? | William Wordsworth
+S | What is the yellow powder that bees carry between flowers? | Pollen
+S+ | What is the common name of the giant flower that smells of rotting meat? | The corpse flower
+L | Which world-famous garden show takes place in London every May? | The Chelsea Flower Show
+
+# British Kings and Queens
+G | Balmoral, the royal family's summer castle, is in which country? | Scotland
+E | Which Netflix series follows the life of Elizabeth II? | The Crown
+E+ | Which actor played George VI in The King's Speech? | Colin Firth
+H | Which king had six wives? | Henry VIII
+H+ | How many of Henry VIII's wives were beheaded? | 2
+A | Which Shakespeare king cries "My kingdom for a horse!"? | Richard III
+S | Queen Victoria passed on which disease that stops blood from clotting? | Haemophilia
+L | Which short-legged dogs did Elizabeth II love to keep? | Corgis
+
+# Christmas
+G | Christmas Island, famous for its red crabs, belongs to which country? | Australia
+E | Who sang "White Christmas", one of the best-selling singles ever? | Bing Crosby
+E+ | In Home Alone, which city is Kevin's family flying to when they leave him behind? | Paris
+H | "Silent Night" was first sung in 1818 in which country? | Austria
+A | Whose ghost visits Scrooge first, wrapped in chains? | Jacob Marley's
+A+ | In "The Twelve Days of Christmas", how many lords are a-leaping? | 10
+S | Which Christmas kissing plant is a parasite that grows on trees? | Mistletoe
+L | What is 26 December called on the South African calendar? | The Day of Goodwill
+
+# Famous Scientists
+G | Marie Curie was born in which country? | Poland
+E | Which scientist did Eddie Redmayne play in The Theory of Everything? | Stephen Hawking
+H | Who discovered penicillin in 1928? | Alexander Fleming
+H+ | Which scientist discovered the electron in 1897? | J. J. Thomson
+A | Which famous book did Charles Darwin publish in 1859? | On the Origin of Species
+S | In Einstein's equation E = mc squared, what does the c stand for? | The speed of light
+L | Which instrument did Albert Einstein play for fun? | The violin
+L+ | Which of these scientists never won a Nobel Prize? | Stephen Hawking | Albert Einstein; Marie Curie; Richard Feynman
+
+# Castles
+G | The fairy-tale castle of Neuschwanstein is in which country? | Germany
+E | Which TV drama was filmed at Highclere Castle? | Downton Abbey
+H | Which trading company built the Castle of Good Hope in Cape Town? | The Dutch East India Company (VOC)
+A | Which Shakespeare play is set in Elsinore Castle? | Hamlet
+S | What is the water-filled ditch around a castle called? | A moat
+S+ | What is the heavy grille that drops down to close a castle gateway called? | A portcullis
+L | Which chess piece looks like a castle tower? | The rook
+L+ | Which English castle is the oldest royal home still in use? | Windsor Castle
+
+# Fashion and Clothes
+G | Panama hats really come from which country? | Ecuador
+E | In which 2006 film does Meryl Streep play a terrifying fashion editor? | The Devil Wears Prada
+H | Which French designer made the little black dress famous in the 1920s? | Coco Chanel
+A | In which Hans Christian Andersen story do swindlers sell a ruler invisible clothes? | The Emperor's New Clothes
+A+ | In the 1939 film The Wizard of Oz, what colour are Dorothy's magic slippers? | Ruby red
+S | Which insect makes silk for cloth? | The silkworm (silk moth)
+S+ | Which fabric is made from the flax plant? | Linen
+L | Rene Lacoste, of the crocodile shirts, was a champion in which sport? | Tennis
+
+# Famous Buildings
+G | The Burj Khalifa, the world's tallest building, is in which city? | Dubai
+G+ | In which city are the Petronas Towers? | Kuala Lumpur
+E | What kind of building does the Phantom haunt in Andrew Lloyd Webber's musical? | An opera house
+H | The Eiffel Tower was built for a World's Fair in which year? | 1889
+A | Which architect designed the Sagrada Familia in Barcelona? | Antoni Gaudi
+S | Why does the Tower of Pisa lean? | The ground under it is too soft
+L | The "Bird's Nest" was the main stadium for which city's 2008 Olympics? | Beijing
+L+ | About how many spectators could the Colosseum hold? | 50,000 | 5,000; 500,000; 1,000,000
+
+# Fruit
+G | Which country did the kiwifruit first come from? | China
+E | Which Harry Styles song has a fruit in its title? | Watermelon Sugar
+E+ | In which mobile game do you swipe to slice flying fruit? | Fruit Ninja
+H | Which tropical fruit was so costly in 1700s Britain that people rented it for parties? | The pineapple
+A | Which fruit hides the man's face in Magritte's painting The Son of Man? | A green apple
+S | To a botanist, which one is a true berry: a strawberry or a banana? | A banana
+L | Which fruit do tennis fans at Wimbledon famously eat with cream? | Strawberries
+L+ | Which of these is NOT a fruit to a botanist? | Rhubarb | Tomato; Cucumber; Avocado
+
+# African Safari Animals
+G | The great wildebeest migration moves between Tanzania and which country? | Kenya
+E | What kind of animal is Pumbaa in The Lion King? | A warthog
+E+ | What kind of animal is Rafiki in The Lion King? | A mandrill
+H | Which half-striped cousin of the zebra died out in 1883? | The quagga
+A | What was the name of the lioness in the book Born Free? | Elsa
+S | Which is the fastest land animal? | The cheetah
+S+ | What is a group of zebras called? | A dazzle (or a zeal)
+L | Cameroon's football team is nicknamed the Indomitable what? | Lions
+
+# Gold and Diamonds
+G | The Big Hole, an old diamond mine, is in which South African city? | Kimberley
+E | Who sang "Diamonds Are a Girl's Best Friend" in a famous pink dress? | Marilyn Monroe
+E+ | Which 1971 Bond film is about a diamond-smuggling ring? | Diamonds Are Forever
+H | What is the giant diamond found near Pretoria in 1905 called? | The Cullinan
+A | Who wrote King Solomon's Mines, about a hunt for treasure in Africa? | H. Rider Haggard
+S | Diamonds are made of which element? | Carbon
+S+ | How many carats is pure gold? | 24
+L | Coin collectors love the gold Krugerrand. Which antelope is on it? | The springbok
